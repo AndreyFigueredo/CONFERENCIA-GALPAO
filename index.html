@@ -257,6 +257,10 @@
         <label>Senha</label>
         <input type="password" id="cissSenha" placeholder="senha">
       </div>
+      <div class="field-group" style="grid-column:1/-1">
+        <label>🌐 URL do Proxy Cloudflare <span style="font-weight:normal;color:#888">(cole aqui após criar o Worker)</span></label>
+        <input type="text" id="cissProxy" placeholder="https://meu-proxy.SEU-USUARIO.workers.dev">
+      </div>
     </div>
 
     <div class="ciss-status" id="modalStatus"></div>
@@ -310,6 +314,7 @@ function abrirModalCiss() {
   if (cissConfig.porta)   document.getElementById('cissPorta').value   = cissConfig.porta;
   if (cissConfig.empresa) document.getElementById('cissEmpresa').value = cissConfig.empresa;
   if (cissConfig.login)   document.getElementById('cissLogin').value   = cissConfig.login;
+  if (cissConfig.proxy)   document.getElementById('cissProxy').value   = cissConfig.proxy;
   document.getElementById('modalStatus').textContent = '';
   document.getElementById('btnConectar').disabled = !cissToken;
   document.getElementById('modalCiss').classList.add('show');
@@ -319,6 +324,17 @@ function fecharModalCiss() {
 }
 
 function baseUrl() {
+  // 1. Proxy Cloudflare configurado → usa direto (sem CORS)
+  const proxy = (cissConfig.proxy || document.getElementById('cissProxy')?.value || '').trim().replace(/\/$/, '');
+  if (proxy) return proxy;
+
+  // 2. Servido pelo proxy local (não github.io nem file://) → usa rota relativa
+  const h = window.location.hostname;
+  if (h && h !== '' && !h.includes('github.io') && window.location.protocol !== 'file:') {
+    return '/ciss-proxy';
+  }
+
+  // 3. Conexão direta (pode ter CORS em HTTPS)
   const url   = document.getElementById('cissUrl').value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
   const porta = document.getElementById('cissPorta').value.trim() || '4664';
   return `http://${url}:${porta}/ciss-control`;
@@ -395,6 +411,7 @@ async function conectarCiss() {
     cissConfig = {
       url:     document.getElementById('cissUrl').value.trim(),
       porta:   document.getElementById('cissPorta').value.trim(),
+      proxy:   document.getElementById('cissProxy').value.trim().replace(/\/$/, ''),
       empresa,
       login,
       idUsuario: resp.idUsuario || resp.usuario?.idUsuario || null,
