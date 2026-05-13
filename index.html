@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conferência de Estoque</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Conferência">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #f0f2f5; padding: 16px; }
+    .container { max-width: 1400px; margin: auto; }
+
+    /* ── Cabeçalho ──────────────────────────────────────── */
+    .header-card {
+      background: white; border-radius: 16px; padding: 20px 24px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .header-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 14px;
+    }
+    h1 { font-size: 22px; color: #111; margin-bottom: 4px; }
+    .subtitle { color: #777; font-size: 13px; }
+    .status-import { font-size: 13px; font-weight: bold; color: #16a34a; margin-top: 4px; min-height: 18px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button {
+      padding: 10px 18px; border-radius: 10px; border: none;
+      font-weight: bold; font-size: 13px; cursor: pointer; color: white; background: #111;
+    }
+    button:hover { opacity: 0.85; }
+    button:active { opacity: 0.7; transform: scale(0.98); }
+    .btn-verde { background: #16a34a; }
+    .btn-azul  { background: #2563eb; }
+
+    /* Banner instalação PWA */
+    #installBanner {
+      display: none;
+      background: #1e3a5f; color: white; border-radius: 12px;
+      padding: 12px 16px; margin-top: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; font-size: 13px;
+    }
+    #installBanner button {
+      background: #16a34a; padding: 8px 16px; font-size: 12px;
+    }
+    #installBanner .close-banner {
+      background: transparent; border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 12px; font-size: 12px;
+    }
+
+    /* ── Progresso ──────────────────────────────────────── */
+    .progresso-wrap { margin-top: 14px; }
+    .progresso-bg { background: #e5e7eb; border-radius: 99px; height: 7px; overflow: hidden; }
+    .progresso-fill { background: #16a34a; height: 100%; border-radius: 99px; transition: width .4s; }
+    .progresso-txt { font-size: 12px; color: #666; margin-top: 5px; }
+
+    /* ── Busca ──────────────────────────────────────────── */
+    .busca-card {
+      background: white; border-radius: 12px; padding: 12px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .busca-card input {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid #ddd; font-size: 14px;
+    }
+    .busca-card input:focus { outline: none; border-color: #2563eb; }
+
+    /* ── Tabela ─────────────────────────────────────────── */
+    .tabela-wrap {
+      background: white; border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      overflow-x: auto; margin-bottom: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 650px; }
+    thead tr { background: #1e3a5f; color: white; }
+    thead th { padding: 11px 12px; text-align: left; font-weight: 600; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid #f0f0f0; }
+    tbody tr:hover { background: #f9fafb; }
+    tbody td { padding: 8px 12px; vertical-align: middle; }
+
+    .col-desc { min-width: 200px; }
+    .col-qtd  { width: 120px; }
+
+    .qtd-input {
+      width: 100%; padding: 7px 10px; border-radius: 8px;
+      border: 1.5px solid #ddd; font-size: 15px; font-weight: bold;
+      text-align: center; background: #f9fafb;
+      /* Melhor para toque no mobile */
+      -webkit-appearance: none;
+    }
+    .qtd-input:focus { outline: none; border-color: #2563eb; background: white; }
+
+    tr.ok   { background: #f0fdf4 !important; }
+    tr.erro { background: #fef2f2 !important; }
+
+    .dif-zero { color: #16a34a; font-weight: bold; }
+    .dif-pos  { color: #b45309; font-weight: bold; }
+    .dif-neg  { color: #dc2626; font-weight: bold; }
+    .cod-cell { color: #6b7280; font-size: 12px; white-space: nowrap; }
+    .num-sist { color: #374151; }
+
+    /* ── Rodapé ─────────────────────────────────────────── */
+    .rodape-card {
+      background: white; border-radius: 16px; padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .rodape-card h2 { margin-bottom: 12px; font-size: 16px; }
+    .rodape-card textarea {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid #ddd; font-size: 13px; resize: vertical;
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    .form-grid label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
+    .form-grid input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #ddd; font-size: 14px;
+    }
+
+    /* Mobile: padding extra para barra do sistema */
+    @media (max-width: 600px) {
+      body { padding: 12px 10px; padding-bottom: 32px; }
+      h1   { font-size: 18px; }
+      thead th:nth-child(2) { display: none; }
+      tbody td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Cabeçalho -->
+  <div class="header-card">
+    <div class="header-top">
+      <div>
+        <h1>📋 Conferência de Estoque</h1>
+        <div class="subtitle">Importe a Ficha de Conferência em PDF para iniciar</div>
+        <div class="status-import" id="statusImport"></div>
+      </div>
+      <div class="btn-group">
+        <label style="cursor:pointer">
+          <input type="file" id="pdfInput" accept="application/pdf" hidden>
+          <button onclick="document.getElementById('pdfInput').click()">📄 Importar PDF</button>
+        </label>
+        <button class="btn-verde" onclick="salvarPDF()">✅ Salvar em PDF</button>
+        <button class="btn-azul"  onclick="salvarJSON()">💾 Salvar JSON</button>
+      </div>
+    </div>
+
+    <!-- Banner de instalação PWA -->
+    <div id="installBanner" style="display:none">
+      <span>📱 Instale o app no seu Android para usar offline!</span>
+      <div style="display:flex;gap:8px">
+        <button onclick="instalarPWA()">Instalar App</button>
+        <button class="close-banner" onclick="document.getElementById('installBanner').style.display='none'">Agora não</button>
+      </div>
+    </div>
+
+    <div class="progresso-wrap" id="progressoWrap" style="display:none">
+      <div class="progresso-bg">
+        <div class="progresso-fill" id="progressoFill" style="width:0%"></div>
+      </div>
+      <div class="progresso-txt" id="progressoTxt"></div>
+    </div>
+  </div>
+
+  <!-- Busca -->
+  <div class="busca-card" id="buscaCard" style="display:none">
+    <input type="text" id="busca" placeholder="🔍 Pesquisar por código ou descrição..." oninput="filtrarItens()">
+  </div>
+
+  <!-- Tabela -->
+  <div class="tabela-wrap" id="tabelaWrap" style="display:none">
+    <table>
+      <thead>
+        <tr>
+          <th>Cód.</th>
+          <th>Cód. Forn.</th>
+          <th class="col-desc">Descrição</th>
+          <th>Un.</th>
+          <th>Est. Sist.</th>
+          <th class="col-qtd">Qtd. Contada</th>
+          <th>Diferença</th>
+        </tr>
+      </thead>
+      <tbody id="listaItens"></tbody>
+    </table>
+  </div>
+
+  <!-- Rodapé -->
+  <div class="rodape-card">
+    <h2>Observações</h2>
+    <textarea id="observacoes" rows="3" placeholder="Digite observações da conferência..."></textarea>
+    <div class="form-grid">
+      <div>
+        <label>Conferido por</label>
+        <input type="text" id="conferente" placeholder="Nome do conferente">
+      </div>
+      <div>
+        <label>Data</label>
+        <input type="date" id="data">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── Estado ──────────────────────────────────────────────────────────────────
+let itens = [];
+let dadosConferencia = {};
+
+// ─── PWA: captura evento de instalação ───────────────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').style.display = 'none';
+  deferredPrompt = null;
+});
+
+function instalarPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById('installBanner').style.display = 'none';
+  });
+}
+
+// ─── Renderizar tabela ────────────────────────────────────────────────────────
+function renderizarItens(lista) {
+  if (lista === undefined) lista = itens;
+  const tbody = document.getElementById('listaItens');
+  tbody.innerHTML = '';
+
+  lista.forEach(item => {
+    const conf      = dadosConferencia[item.codigo];
+    const contado   = conf !== undefined ? conf.contado : '';
+    const diferenca = contado !== '' ? (Number(contado) - item.sistema) : null;
+
+    let trClasse = '';
+    if (contado !== '') trClasse = diferenca === 0 ? 'ok' : 'erro';
+
+    let difCell = '<span style="color:#bbb">—</span>';
+    if (diferenca !== null) {
+      let cls = 'dif-zero', sinal = '';
+      if (diferenca > 0) { cls = 'dif-pos'; sinal = '+'; }
+      if (diferenca < 0) { cls = 'dif-neg'; }
+      difCell = `<span class="${cls}">${sinal}${diferenca}</span>`;
+    }
+
+    const sistFmt = item.sistema.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+    tbody.innerHTML += `
+      <tr class="${trClasse}">
+        <td class="cod-cell">${item.codigo}</td>
+        <td class="cod-cell">${item.codForn || '—'}</td>
+        <td class="col-desc">${item.descricao}</td>
+        <td>${item.unidade}</td>
+        <td class="num-sist">${sistFmt}</td>
+        <td class="col-qtd">
+          <input class="qtd-input" type="number" inputmode="numeric"
+            min="0" step="1" value="${contado}" placeholder="0"
+            onchange="atualizarQuantidade('${item.codigo}', this.value, ${item.sistema})">
+        </td>
+        <td>${difCell}</td>
+      </tr>
+    `;
+  });
+
+  atualizarProgresso();
+}
+
+// ─── Atualizar quantidade ─────────────────────────────────────────────────────
+function atualizarQuantidade(codigo, valor, sistema) {
+  dadosConferencia[codigo] = {
+    contado:   Number(valor),
+    diferenca: Number(valor) - sistema
+  };
+  try { localStorage.setItem('conferenciaDados', JSON.stringify(dadosConferencia)); } catch(e){}
+  renderizarItens();
+}
+
+// ─── Progresso ────────────────────────────────────────────────────────────────
+function atualizarProgresso() {
+  if (!itens.length) return;
+  const n   = itens.filter(i => dadosConferencia[i.codigo] !== undefined).length;
+  const pct = Math.round((n / itens.length) * 100);
+  document.getElementById('progressoFill').style.width = pct + '%';
+  document.getElementById('progressoTxt').textContent  =
+    `${n} de ${itens.length} itens conferidos (${pct}%)`;
+  document.getElementById('progressoWrap').style.display = 'block';
+}
+
+// ─── Busca ────────────────────────────────────────────────────────────────────
+function filtrarItens() {
+  const q = document.getElementById('busca').value.toLowerCase().trim();
+  const lista = q
+    ? itens.filter(i => i.descricao.toLowerCase().includes(q) || i.codigo.includes(q))
+    : itens;
+  renderizarItens(lista);
+}
+
+// ─── Leitura do PDF — agrupa por coordenada Y ─────────────────────────────────
+async function lerPDF(file) {
+  document.getElementById('statusImport').textContent = '⏳ Lendo PDF…';
+
+  const reader = new FileReader();
+  reader.onload = async function () {
+    const typedArray = new Uint8Array(this.result);
+    const pdf = await pdfjsLib.getDocument(typedArray).promise;
+
+    const todasLinhas = [];
+
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page    = await pdf.getPage(p);
+      const content = await page.getTextContent();
+
+      // Agrupa itens pela coordenada Y arredondada
+      const grupos = {};
+      content.items.forEach(item => {
+        const y = Math.round(item.transform[5]);
+        if (!grupos[y]) grupos[y] = [];
+        grupos[y].push({ x: item.transform[4], str: item.str });
+      });
+
+      // Ordena Y de maior → menor (topo → rodapé)
+      const ys = Object.keys(grupos).map(Number).sort((a, b) => b - a);
+
+      ys.forEach(y => {
+        const linha = grupos[y]
+          .sort((a, b) => a.x - b.x)
+          .map(i => i.str)
+          .join(' ')
+          .trim();
+        if (linha) todasLinhas.push(linha);
+      });
+    }
+
+    console.log('=== LINHAS RECONSTRUÍDAS ===');
+    todasLinhas.forEach((l, i) => console.log(`[${i}] ${l}`));
+
+    processarLinhas(todasLinhas);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// ─── Parser linha a linha ─────────────────────────────────────────────────────
+function processarLinhas(linhas) {
+  itens = [];
+
+  const ignorarRe = new RegExp(
+    'FICHA DE CONFER|Empresa:|Gerado em|Total de itens|' +
+    'Cód\\. Forn\\.|Qtd\\. Contada|Diferença|' +
+    'Galpão do Aço|Página \\d|Conferido por|Data da confer|Responsável|' +
+    'JOCEC.*MATRIZ|MATRIZ.*JOCEC',
+    'i'
+  );
+
+  // Formato: CÓDIGO  CÓD.FORN  DESCRIÇÃO  UN|PE  QUANTIDADE
+  const linhaRe = /^(\d+)\s+([—–]|[A-Z0-9]+)\s+(.+?)\s+(UN|PE)\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/;
+
+  linhas.forEach(linha => {
+    if (ignorarRe.test(linha)) return;
+    const m = linhaRe.exec(linha);
+    if (!m) return;
+
+    const codigo    = m[1].trim();
+    const codForn   = m[2].trim();
+    const descricao = m[3].replace(/\s+/g, ' ').trim();
+    const unidade   = m[4].trim();
+    const sistema   = parseFloat(m[5].replace(/\./g, '').replace(',', '.'));
+
+    if (descricao.length < 2) return;
+
+    itens.push({ codigo, codForn, descricao, unidade, sistema });
+  });
+
+  // Remove duplicatas
+  itens = itens.filter((item, idx, self) =>
+    idx === self.findIndex(i => i.codigo === item.codigo)
+  );
+
+  console.log('=== ITENS ===', itens);
+
+  if (itens.length === 0) {
+    document.getElementById('statusImport').textContent = '❌ Nenhum item encontrado';
+    alert('Nenhum produto encontrado.\nAbra o console (F12) para diagnóstico.');
+    return;
+  }
+
+  document.getElementById('statusImport').textContent = `✅ ${itens.length} itens importados`;
+  document.getElementById('buscaCard').style.display  = 'block';
+  document.getElementById('tabelaWrap').style.display = 'block';
+  renderizarItens();
+}
+
+// ─── Salvar JSON ──────────────────────────────────────────────────────────────
+function salvarJSON() {
+  if (!itens.length) { alert('Importe um PDF primeiro.'); return; }
+  const saida = {
+    conferente:  document.getElementById('conferente').value,
+    data:        document.getElementById('data').value,
+    observacoes: document.getElementById('observacoes').value,
+    itens: itens.map(item => ({
+      codigo:            item.codigo,
+      codForn:           item.codForn,
+      descricao:         item.descricao,
+      unidade:           item.unidade,
+      estoqueSistema:    item.sistema,
+      quantidadeContada: dadosConferencia[item.codigo]?.contado ?? '',
+      diferenca:         dadosConferencia[item.codigo]?.diferenca ?? ''
+    }))
+  };
+  const blob = new Blob([JSON.stringify(saida, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'conferencia.json';
+  a.click();
+}
+
+// ─── Salvar PDF ───────────────────────────────────────────────────────────────
+function salvarPDF() {
+  if (!itens.length) { alert('Importe um PDF primeiro.'); return; }
+
+  const conferente  = document.getElementById('conferente').value  || '—';
+  const data        = document.getElementById('data').value        || '—';
+  const observacoes = document.getElementById('observacoes').value || '—';
+
+  let linhas = '';
+  itens.forEach(item => {
+    const c      = dadosConferencia[item.codigo];
+    const qtd    = c !== undefined ? c.contado   : '';
+    const dif    = c !== undefined ? c.diferenca : '';
+    const difStr = typeof dif === 'number' ? (dif > 0 ? '+'+dif : String(dif)) : '';
+    const cor    = c === undefined ? 'white' : dif === 0 ? '#dcfce7' : '#fee2e2';
+    linhas += `
+      <tr style="background:${cor}">
+        <td>${item.codigo}</td>
+        <td>${item.codForn || '—'}</td>
+        <td>${item.descricao}</td>
+        <td>${item.unidade}</td>
+        <td style="text-align:right">${item.sistema.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+        <td style="text-align:right;font-weight:bold">${qtd !== '' ? qtd : '—'}</td>
+        <td style="text-align:right">${difStr || '—'}</td>
+      </tr>`;
+  });
+
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Conferência Finalizada</title>
+<style>
+  body{font-family:Arial;padding:28px;font-size:12px}
+  h2{margin-bottom:6px}
+  .meta{color:#555;margin-bottom:18px;font-size:12px}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid #ccc;padding:6px 9px}
+  th{background:#1e3a5f;color:white;text-align:left}
+  @media print{.nprint{display:none}}
+</style></head><body>
+<h2>Conferência de Estoque — Relatório Final</h2>
+<div class="meta">
+  <b>Conferido por:</b> ${conferente} &nbsp;|&nbsp; <b>Data:</b> ${data}<br>
+  <b>Observações:</b> ${observacoes}
+</div>
+<table>
+  <thead><tr>
+    <th>Cód.</th><th>Cód. Forn.</th><th>Descrição</th>
+    <th>Un.</th><th>Est. Sist.</th><th>Qtd. Contada</th><th>Diferença</th>
+  </tr></thead>
+  <tbody>${linhas}</tbody>
+</table><br>
+<button class="nprint" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</body></html>`;
+
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+try { dadosConferencia = JSON.parse(localStorage.getItem('conferenciaDados') || '{}'); } catch(e){}
+document.getElementById('data').valueAsDate = new Date();
+
+document.getElementById('pdfInput').addEventListener('change', function(e) {
+  if (e.target.files[0]) lerPDF(e.target.files[0]);
+});
+
+// Registra Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[PWA] Service Worker registrado:', reg.scope))
+      .catch(err => console.warn('[PWA] SW falhou:', err));
+  });
+}
+</script>
+</body>
+</html>
