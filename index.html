@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Conferência de Estoque</title>
+  <title>ConferÃªncia de Estoque</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1e3a5f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Conferência">
+  <meta name="apple-mobile-web-app-title" content="ConferÃªncia">
   <link rel="apple-touch-icon" href="icon-192.png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -17,17 +17,17 @@
     body{background:#f0f2f5;padding:14px;padding-bottom:40px}
     .container{max-width:1400px;margin:auto}
 
-    /* ── Cards ─────────────────────────────────────── */
+    /* ââ Cards âââââââââââââââââââââââââââââââââââââââ */
     .card{background:white;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07)}
 
-    /* ── Header ─────────────────────────────────────── */
+    /* ââ Header âââââââââââââââââââââââââââââââââââââââ */
     .header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
     h1{font-size:20px;color:#111;margin-bottom:3px}
     .subtitle{color:#777;font-size:13px}
     .status-line{font-size:13px;font-weight:bold;color:#16a34a;margin-top:3px;min-height:18px}
     .btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-    /* ── Botões ─────────────────────────────────────── */
+    /* ââ BotÃµes âââââââââââââââââââââââââââââââââââââââ */
     button{padding:9px 16px;border-radius:10px;border:none;font-weight:bold;font-size:13px;cursor:pointer;color:white;background:#111;transition:opacity .15s}
     button:hover{opacity:.85}
     button:active{opacity:.7;transform:scale(.98)}
@@ -39,18 +39,18 @@
     .btn-outline{background:white;color:#1e3a5f;border:1.5px solid #1e3a5f}
     .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
 
-    /* ── Progresso ─────────────────────────────────────── */
+    /* ââ Progresso âââââââââââââââââââââââââââââââââââââââ */
     .prog-wrap{margin-top:12px}
     .prog-bg{background:#e5e7eb;border-radius:99px;height:7px;overflow:hidden}
     .prog-fill{background:#16a34a;height:100%;border-radius:99px;transition:width .4s}
     .prog-txt{font-size:12px;color:#666;margin-top:4px}
 
-    /* ── Banner PWA ─────────────────────────────────────── */
+    /* ââ Banner PWA âââââââââââââââââââââââââââââââââââââââ */
     #installBanner{display:none;background:#1e3a5f;color:white;border-radius:12px;padding:10px 16px;margin-top:10px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
     #installBanner button{background:#16a34a;padding:7px 14px;font-size:12px}
     .btn-close-banner{background:transparent!important;border:1px solid rgba(255,255,255,.4)!important;padding:6px 12px!important;font-size:12px!important}
 
-    /* ── Painel CISS ─────────────────────────────────────── */
+    /* ââ Painel CISS âââââââââââââââââââââââââââââââââââââââ */
     #painelCiss{display:none}
     .ciss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
     .field-group label{display:block;font-size:11px;color:#555;margin-bottom:3px;font-weight:bold}
@@ -61,7 +61,7 @@
     .ciss-err{color:#dc2626}
     .ciss-info{color:#2563eb}
 
-    /* ── Seletor de coleta ─────────────────────────────────────── */
+    /* ââ Seletor de coleta âââââââââââââââââââââââââââââââââââââââ */
     #seletorColeta{display:none}
     .coleta-lista{display:grid;gap:8px;margin-top:10px}
     .coleta-item{border:1.5px solid #ddd;border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:space-between}
@@ -71,12 +71,12 @@
     .coleta-info{font-size:12px;color:#666;margin-top:2px}
     .coleta-badge{font-size:11px;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:3px 8px;white-space:nowrap}
 
-    /* ── Busca ─────────────────────────────────────── */
+    /* ââ Busca âââââââââââââââââââââââââââââââââââââââ */
     #buscaCard{display:none}
     #buscaCard input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #ddd;font-size:14px}
     #buscaCard input:focus{outline:none;border-color:#2563eb}
 
-    /* ── Tabela ─────────────────────────────────────── */
+    /* ââ Tabela âââââââââââââââââââââââââââââââââââââââ */
     #tabelaWrap{display:none;background:white;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.07);overflow-x:auto;margin-bottom:14px}
     table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
     thead tr{background:#1e3a5f;color:white}
@@ -95,7 +95,7 @@
     .dif-neg{color:#dc2626;font-weight:bold}
     .cod-cell{color:#6b7280;font-size:12px;white-space:nowrap}
 
-    /* ── Modal ─────────────────────────────────────── */
+    /* ââ Modal âââââââââââââââââââââââââââââââââââââââ */
     .modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center;padding:16px}
     .modal-bg.show{display:flex}
     .modal{background:white;border-radius:20px;padding:24px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
@@ -104,18 +104,18 @@
     .modal-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
     .modal-btns button{flex:1;min-width:100px}
 
-    /* ── Rodapé form ─────────────────────────────────────── */
+    /* ââ RodapÃ© form âââââââââââââââââââââââââââââââââââââââ */
     .rodape-card h2{margin-bottom:12px;font-size:16px}
     .rodape-card textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #ddd;font-size:13px;resize:vertical}
     .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
     .form-grid label{display:block;font-size:12px;color:#555;margin-bottom:4px}
     .form-grid input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #ddd;font-size:14px}
 
-    /* ── Tag de origem ─────────────────────────────────────── */
+    /* ââ Tag de origem âââââââââââââââââââââââââââââââââââââââ */
     .tag-ciss{background:#dbeafe;color:#1e40af;font-size:11px;border-radius:6px;padding:2px 8px;font-weight:bold}
     .tag-pdf{background:#fef9c3;color:#92400e;font-size:11px;border-radius:6px;padding:2px 8px;font-weight:bold}
 
-    /* ── Responsivo ─────────────────────────────────────── */
+    /* ââ Responsivo âââââââââââââââââââââââââââââââââââââââ */
     @media(max-width:600px){
       body{padding:10px;padding-bottom:32px}
       h1{font-size:17px}
@@ -123,7 +123,7 @@
       tbody td:nth-child(2){display:none}
     }
 
-    /* ── Debug Panel ─────────────────────────────────────── */
+    /* ââ Debug Panel âââââââââââââââââââââââââââââââââââââââ */
     #debugPanel{display:none;position:fixed;bottom:0;left:0;right:0;height:50vh;background:#0f172a;color:#e2e8f0;font-family:monospace;font-size:11px;z-index:999;overflow:auto;padding:10px;border-top:3px solid #2563eb}
     #debugPanel.show{display:block}
     #debugToggle{position:fixed;bottom:10px;right:10px;background:#0f172a;color:#94a3b8;border:1px solid #334155;padding:6px 10px;font-size:11px;border-radius:8px;cursor:pointer;z-index:1000;font-weight:bold}
@@ -136,30 +136,30 @@
 <body>
 <div class="container">
 
-  <!-- ── Header ─────────────────────────────────────── -->
+  <!-- ââ Header âââââââââââââââââââââââââââââââââââââââ -->
   <div class="card">
     <div class="header-top">
       <div>
-        <h1>📋 Conferência de Estoque</h1>
+        <h1>ð ConferÃªncia de Estoque</h1>
         <div class="subtitle">Conecte ao CISS ou importe PDF</div>
         <div class="status-line" id="statusLine"></div>
       </div>
       <div class="btn-group">
-        <button class="btn-outline" onclick="abrirModalCiss()">🔌 Conectar CISS</button>
+        <button class="btn-outline" onclick="abrirModalCiss()">ð Conectar CISS</button>
         <label style="cursor:pointer">
           <input type="file" id="pdfInput" accept="application/pdf" hidden>
-          <button onclick="document.getElementById('pdfInput').click()">📄 Importar PDF</button>
+          <button onclick="document.getElementById('pdfInput').click()">ð Importar PDF</button>
         </label>
-        <button class="btn-verde" onclick="salvarPDF()">✅ Salvar PDF</button>
-        <button class="btn-azul" onclick="salvarJSON()">💾 JSON</button>
+        <button class="btn-verde" onclick="salvarPDF()">â Salvar PDF</button>
+        <button class="btn-azul" onclick="salvarJSON()">ð¾ JSON</button>
       </div>
     </div>
 
     <div id="installBanner">
-      <span>📱 Instale o app no Android para usar offline!</span>
+      <span>ð± Instale o app no Android para usar offline!</span>
       <div style="display:flex;gap:8px">
         <button onclick="instalarPWA()">Instalar</button>
-        <button class="btn-close-banner" onclick="document.getElementById('installBanner').style.display='none'">Agora não</button>
+        <button class="btn-close-banner" onclick="document.getElementById('installBanner').style.display='none'">Agora nÃ£o</button>
       </div>
     </div>
 
@@ -169,16 +169,16 @@
     </div>
   </div>
 
-  <!-- ── Seletor de Coleta CISS ─────────────────────────────────────── -->
+  <!-- ââ Seletor de Coleta CISS âââââââââââââââââââââââââââââââââââââââ -->
   <div class="card" id="seletorColeta">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:4px">
       <div>
-        <strong style="font-size:15px">Coletas de Balanço disponíveis</strong>
+        <strong style="font-size:15px">Coletas de BalanÃ§o disponÃ­veis</strong>
         <div style="font-size:12px;color:#666;margin-top:2px" id="cissEmpresaInfo"></div>
       </div>
       <div style="display:flex;gap:8px">
-        <button class="btn-sm btn-cinza" onclick="recarregarColetas()">🔄 Atualizar</button>
-        <button class="btn-sm btn-laranja" id="btnCarregarColeta" onclick="carregarColetaSelecionada()" disabled>Carregar itens →</button>
+        <button class="btn-sm btn-cinza" onclick="recarregarColetas()">ð Atualizar</button>
+        <button class="btn-sm btn-laranja" id="btnCarregarColeta" onclick="carregarColetaSelecionada()" disabled>Carregar itens â</button>
       </div>
     </div>
     <div class="coleta-lista" id="coletaLista">
@@ -186,60 +186,60 @@
     </div>
   </div>
 
-  <!-- ── Busca ─────────────────────────────────────── -->
+  <!-- ââ Busca âââââââââââââââââââââââââââââââââââââââ -->
   <div class="card" id="buscaCard">
-    <input type="text" id="busca" placeholder="🔍 Pesquisar por código, referência ou descrição..." oninput="filtrarItens()">
+    <input type="text" id="busca" placeholder="ð Pesquisar por cÃ³digo, referÃªncia ou descriÃ§Ã£o..." oninput="filtrarItens()">
   </div>
 
-  <!-- ── Tabela ─────────────────────────────────────── -->
+  <!-- ââ Tabela âââââââââââââââââââââââââââââââââââââââ -->
   <div id="tabelaWrap">
     <table>
       <thead>
         <tr>
-          <th>Cód.</th>
-          <th>Cód. Forn.</th>
-          <th class="col-desc">Descrição</th>
+          <th>CÃ³d.</th>
+          <th>CÃ³d. Forn.</th>
+          <th class="col-desc">DescriÃ§Ã£o</th>
           <th>Un.</th>
           <th>Est. Sist.</th>
           <th class="col-qtd">Qtd. Contada</th>
-          <th>Diferença</th>
+          <th>DiferenÃ§a</th>
         </tr>
       </thead>
       <tbody id="listaItens"></tbody>
     </table>
   </div>
 
-  <!-- ── Botão Enviar ao CISS ─────────────────────────────────────── -->
+  <!-- ââ BotÃ£o Enviar ao CISS âââââââââââââââââââââââââââââââââââââââ -->
   <div class="card" id="btnEnviarCard" style="display:none">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div>
-        <strong style="font-size:15px">Enviar conferência ao CISS</strong>
-        <div style="font-size:12px;color:#666;margin-top:2px">Os dados contados serão gravados na coleta de balanço selecionada</div>
+        <strong style="font-size:15px">Enviar conferÃªncia ao CISS</strong>
+        <div style="font-size:12px;color:#666;margin-top:2px">Os dados contados serÃ£o gravados na coleta de balanÃ§o selecionada</div>
       </div>
       <button class="btn-verde" style="padding:12px 24px;font-size:14px" onclick="enviarAoCiss()">
-        📤 Finalizar e enviar ao CISS
+        ð¤ Finalizar e enviar ao CISS
       </button>
     </div>
     <div class="ciss-status" id="envioStatus"></div>
   </div>
 
-  <!-- ── Debug Panel ─────────────────────────────────────── -->
+  <!-- ââ Debug Panel âââââââââââââââââââââââââââââââââââââââ -->
   <div id="debugPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #334155;margin-bottom:8px">
-      <span style="color:#60a5fa;font-weight:bold">🐛 Log de chamadas API</span>
+      <span style="color:#60a5fa;font-weight:bold">ð Log de chamadas API</span>
       <div style="display:flex;gap:8px">
         <button onclick="document.getElementById('debugLog').innerHTML=''" style="background:#334155;color:#e2e8f0;padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer">Limpar</button>
-        <button onclick="toggleDebug()" style="background:#334155;color:#e2e8f0;padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer">✕ Fechar</button>
+        <button onclick="toggleDebug()" style="background:#334155;color:#e2e8f0;padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer">â Fechar</button>
       </div>
     </div>
     <div id="debugLog"></div>
   </div>
-  <button id="debugToggle" onclick="toggleDebug()">🐛 Debug</button>
+  <button id="debugToggle" onclick="toggleDebug()">ð Debug</button>
 
-  <!-- ── Rodapé ─────────────────────────────────────── -->
+  <!-- ââ RodapÃ© âââââââââââââââââââââââââââââââââââââââ -->
   <div class="card rodape-card">
-    <h2>Observações</h2>
-    <textarea id="observacoes" rows="3" placeholder="Digite observações da conferência..."></textarea>
+    <h2>ObservaÃ§Ãµes</h2>
+    <textarea id="observacoes" rows="3" placeholder="Digite observaÃ§Ãµes da conferÃªncia..."></textarea>
     <div class="form-grid">
       <div>
         <label>Conferido por</label>
@@ -253,10 +253,10 @@
   </div>
 </div>
 
-<!-- ── Modal Conexão CISS ─────────────────────────────────────── -->
+<!-- ââ Modal ConexÃ£o CISS âââââââââââââââââââââââââââââââââââââââ -->
 <div class="modal-bg" id="modalCiss">
   <div class="modal">
-    <h2>🔌 Conectar ao CISS</h2>
+    <h2>ð Conectar ao CISS</h2>
 
     <div class="ciss-grid">
       <div class="field-group" style="grid-column:1/-1">
@@ -273,14 +273,14 @@
       </div>
       <div class="field-group">
         <label>Login</label>
-        <input type="text" id="cissLogin" placeholder="usuário">
+        <input type="text" id="cissLogin" placeholder="usuÃ¡rio">
       </div>
       <div class="field-group">
         <label>Senha</label>
         <input type="password" id="cissSenha" placeholder="senha">
       </div>
       <div class="field-group" style="grid-column:1/-1">
-        <label>🌐 URL do Proxy Cloudflare <span style="font-weight:normal;color:#888">(cole aqui após criar o Worker)</span></label>
+        <label>ð URL do Proxy Cloudflare <span style="font-weight:normal;color:#888">(cole aqui apÃ³s criar o Worker)</span></label>
         <input type="text" id="cissProxy" placeholder="https://meu-proxy.SEU-USUARIO.workers.dev">
       </div>
     </div>
@@ -289,26 +289,27 @@
 
     <div class="modal-btns">
       <button class="btn-cinza" onclick="fecharModalCiss()">Cancelar</button>
-      <button class="btn-azul" id="btnTestar" onclick="testarConexao()">🔍 Testar conexão</button>
-      <button class="btn-verde" id="btnConectar" onclick="conectarCiss()" disabled>✅ Conectar</button>
+      <button class="btn-azul" id="btnTestar" onclick="testarConexao()">ð Testar conexÃ£o</button>
+      <button class="btn-verde" id="btnConectar" onclick="conectarCiss()" disabled>â Conectar</button>
     </div>
   </div>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // ESTADO GLOBAL
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let itens            = [];
 let dadosConferencia = {};
-let cissToken        = null;
+let cissToken        = null;   // JWT (legado)
+let cissBasicAuth    = null;   // Basic Auth: btoa('user:senha')
 let cissConfig       = {};
 let coletaSelecionada = null;
 let origemDados      = null; // 'ciss' | 'pdf'
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // PWA
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); deferredPrompt = e;
@@ -318,6 +319,21 @@ window.addEventListener('appinstalled', () => {
   document.getElementById('installBanner').style.display = 'none';
   deferredPrompt = null;
 });
+
+// Restaura sessÃ£o salva (config sem senha + basicAuth do sessionStorage)
+try {
+  const saved = localStorage.getItem('cissConfig');
+  if (saved) {
+    cissConfig = JSON.parse(saved);
+    // Restaura basicAuth se estava ativo
+    const ba = sessionStorage.getItem('cissBasicAuth');
+    if (ba) {
+      cissBasicAuth = ba;
+      document.getElementById('statusLine').textContent =
+        `ð CISS conectado â ${cissConfig.nomeUsuario || cissConfig.login} (sessÃ£o restaurada)`;
+    }
+  }
+} catch(e){}
 function instalarPWA() {
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
@@ -327,9 +343,9 @@ function instalarPWA() {
   });
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // MODAL CISS
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 function abrirModalCiss() {
   // Preenche com valores salvos
   if (cissConfig.url)     document.getElementById('cissUrl').value     = cissConfig.url;
@@ -346,23 +362,23 @@ function fecharModalCiss() {
 }
 
 function baseUrl() {
-  // 1. Proxy Cloudflare configurado → usa direto (sem CORS)
+  // 1. Proxy Cloudflare configurado â usa direto (sem CORS)
   const proxy = (cissConfig.proxy || document.getElementById('cissProxy')?.value || '').trim().replace(/\/$/, '');
   if (proxy) return proxy;
 
-  // 2. Servido pelo proxy local (não github.io nem file://) → usa rota relativa
+  // 2. Servido pelo proxy local (nÃ£o github.io nem file://) â usa rota relativa
   const h = window.location.hostname;
   if (h && h !== '' && !h.includes('github.io') && window.location.protocol !== 'file:') {
     return '/ciss-proxy';
   }
 
-  // 3. Conexão direta (pode ter CORS em HTTPS)
+  // 3. ConexÃ£o direta â sem path base (o app passa o path completo)
   const url   = document.getElementById('cissUrl').value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
   const porta = document.getElementById('cissPorta').value.trim() || '4664';
-  return `http://${url}:${porta}/ciss-control`;
+  return `http://${url}:${porta}`;
 }
 
-// ─── Debug helpers ───────────────────────────────────────────────
+// âââ Debug helpers âââââââââââââââââââââââââââââââââââââââââââââââ
 function dbgLog(method, path, status, data, isErr) {
   const log = document.getElementById('debugLog');
   if (!log) return;
@@ -371,8 +387,8 @@ function dbgLog(method, path, status, data, isErr) {
   let body = '';
   try { body = JSON.stringify(data, null, 2); } catch(e) { body = String(data); }
   log.innerHTML += `<div class="dbg-req">[${ts}] ${method} ${path}</div>
-<div class="${cls}">→ ${status}</div>
-<div class="dbg-json">${body.slice(0, 3000)}${body.length > 3000 ? '\n… (truncado)' : ''}</div>`;
+<div class="${cls}">â ${status}</div>
+<div class="dbg-json">${body.slice(0, 3000)}${body.length > 3000 ? '\nâ¦ (truncado)' : ''}</div>`;
   log.scrollTop = log.scrollHeight;
 }
 function toggleDebug() {
@@ -383,7 +399,9 @@ function toggleDebug() {
 async function cissFetch(path, opts = {}) {
   const url = baseUrl() + path;
   const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
-  if (cissToken) headers['Authorization'] = `Bearer ${cissToken}`;
+  // Prefere Basic Auth (novo), fallback para Bearer JWT (legado)
+  if (cissBasicAuth)   headers['Authorization'] = `Basic ${cissBasicAuth}`;
+  else if (cissToken)  headers['Authorization'] = `Bearer ${cissToken}`;
   const method = (opts.method || 'GET').toUpperCase();
   try {
     const resp = await fetch(url, { ...opts, headers });
@@ -406,19 +424,42 @@ async function testarConexao() {
   const st = document.getElementById('modalStatus');
   const btn = document.getElementById('btnTestar');
   st.className = 'ciss-status ciss-info';
-  st.textContent = '⏳ Testando conexão…';
+  st.textContent = 'â³ Testando conexÃ£oâ¦';
   btn.disabled = true;
+
+  // Temporariamente usa a URL do proxy do campo de input
+  const proxyInput = document.getElementById('cissProxy').value.trim().replace(/\/$/, '');
+  const base = proxyInput || (() => {
+    const url  = document.getElementById('cissUrl').value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const port = document.getElementById('cissPorta').value.trim() || '4664';
+    return `http://${url}:${port}`;
+  })();
+
+  const endpoints = [
+    `${base}/ciss-control/actuator/health`,
+    `${base}/cissconnect-v1/api/`,
+    `${base}/ciss-control/`,
+  ];
+
   try {
-    await cissFetch('/actuator/health');
+    let ok = false;
+    for (const ep of endpoints) {
+      try {
+        const r = await fetch(ep, { method: 'GET' });
+        dbgLog('TESTE', ep, `HTTP ${r.status}`, {}, true);
+        if (r.status < 500) { ok = true; break; }
+      } catch(e) { continue; }
+    }
+    if (!ok) throw new Error('Servidor nÃ£o respondeu em nenhum endpoint.');
     st.className = 'ciss-status ciss-ok';
-    st.textContent = '✅ Servidor acessível! Agora clique em Conectar.';
+    st.textContent = 'â Servidor acessÃ­vel! Agora clique em Conectar.';
     document.getElementById('btnConectar').disabled = false;
   } catch(e) {
     st.className = 'ciss-status ciss-err';
     if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError')) {
-      st.textContent = '❌ Não foi possível alcançar o servidor. Verifique URL, porta e se o CISS está online. (Pode ser bloqueio CORS — veja instruções abaixo)';
+      st.textContent = 'â NÃ£o foi possÃ­vel alcanÃ§ar o servidor. Verifique URL, porta e se o CISS estÃ¡ online. (Pode ser bloqueio CORS â veja instruÃ§Ãµes abaixo)';
     } else {
-      st.textContent = '❌ ' + e.message;
+      st.textContent = 'â ' + e.message;
     }
     document.getElementById('btnConectar').disabled = false; // deixa tentar mesmo assim
   }
@@ -434,105 +475,128 @@ async function conectarCiss() {
 
   if (!login || !senha) { st.className='ciss-status ciss-err'; st.textContent='Preencha login e senha.'; return; }
 
-  st.className='ciss-status ciss-info'; st.textContent='⏳ Autenticando…'; btn.disabled=true;
+  st.className='ciss-status ciss-info'; st.textContent='â³ Autenticandoâ¦'; btn.disabled=true;
 
-  // Tenta diferentes formatos de login que o CISS pode aceitar
-  const formatosLogin = [
-    { login,               senha,    idEmpresa: empresa },
-    { login,               password: senha, idEmpresa: empresa },
-    { usuario: login,      senha,    idEmpresa: empresa },
-    { usuario: login,      password: senha, idEmpresa: empresa },
-    { username: login,     senha,    idEmpresa: empresa },
-    { username: login,     password: senha, idEmpresa: empresa },
-    { login: login.toLowerCase(), senha, idEmpresa: empresa },
-    { usuario: login.toLowerCase(), senha, idEmpresa: empresa },
+  // ââ EstratÃ©gia 1: Basic Auth (API oficial /cissconnect-v1) ââââââ
+  const basicCred = btoa(`${login}:${senha}`);
+  cissBasicAuth = basicCred; // seta para usar no cissFetch abaixo
+  cissToken = null;
+
+  // Endpoints de verificaÃ§Ã£o para confirmar que o Basic Auth funciona
+  const verificacoes = [
+    '/cissconnect-v1/api/cliente/precadastro', // endpoint oficial confirmado
+    '/ciss-control/actuator/health',
+    '/ciss-control/local_estoque_usuario',
   ];
 
-  let resp = null;
-  let loginErro = '';
-  for (const formato of formatosLogin) {
+  let autenticado = false;
+  let erroAuth = '';
+  for (const ep of verificacoes) {
     try {
-      resp = await cissFetch('/login', { method: 'POST', body: JSON.stringify(formato) });
-      dbgLog('LOGIN', 'Formato que funcionou', 'OK', formato, false);
-      break;
-    } catch(e) {
-      loginErro = e.message;
-      continue;
+      // HEAD ou GET para verificar se a auth aceita (esperamos 200 ou 405, nÃ£o 401)
+      const r = await fetch(baseUrl() + ep, {
+        method: 'GET',
+        headers: { 'Authorization': `Basic ${basicCred}`, 'Content-Type': 'application/json' }
+      });
+      dbgLog('AUTH-TEST', ep, `HTTP ${r.status}`, {}, r.status !== 401);
+      if (r.status !== 401 && r.status !== 403) { autenticado = true; break; }
+    } catch(e) { erroAuth = e.message; continue; }
+  }
+
+  // ââ EstratÃ©gia 2: JWT Bearer (API interna /ciss-control) ââââââââ
+  if (!autenticado) {
+    cissBasicAuth = null;
+    const formatosLogin = [
+      { login, senha, idEmpresa: empresa },
+      { usuario: login, senha, idEmpresa: empresa },
+      { login, password: senha, idEmpresa: empresa },
+      { usuario: login, password: senha, idEmpresa: empresa },
+    ];
+    let resp = null;
+    for (const fmt of formatosLogin) {
+      try {
+        resp = await cissFetch('/ciss-control/login', { method: 'POST', body: JSON.stringify(fmt) });
+        dbgLog('LOGIN-JWT', 'Formato OK', 'OK', fmt, false);
+        break;
+      } catch(e) { erroAuth = e.message; continue; }
+    }
+    if (resp) {
+      cissToken = resp.tokenBearer || resp.token || resp.access_token || resp.accessToken;
+      if (cissToken?.startsWith('Bearer ')) cissToken = cissToken.slice(7);
+      if (cissToken) autenticado = true;
     }
   }
 
   try {
-    if (!resp) throw new Error('Nenhum formato de login funcionou. Último erro: ' + loginErro);
+    if (!autenticado) throw new Error('AutenticaÃ§Ã£o falhou em todos os mÃ©todos. Ãltimo erro: ' + erroAuth);
 
-    // O token pode vir em vários campos dependendo da versão do CISS
-    cissToken = resp.tokenBearer || resp.token || resp.access_token || resp.accessToken;
-
-    if (!cissToken) {
-      // Tenta extrair de chave desconhecida
-      const keys = Object.keys(resp);
-      const tk = keys.find(k => k.toLowerCase().includes('token'));
-      if (tk) cissToken = resp[tk];
-    }
-
-    // Remove "Bearer " se já vier prefixado
-    if (cissToken && cissToken.startsWith('Bearer ')) cissToken = cissToken.slice(7);
-
-    if (!cissToken) throw new Error('Token não encontrado na resposta: ' + JSON.stringify(resp).slice(0,200));
+    // resp sÃ³ existe no fluxo JWT; no Basic Auth Ã© null
+    const jwtResp = cissToken ? (resp || {}) : {};
 
     cissConfig = {
-      url:     document.getElementById('cissUrl').value.trim(),
-      porta:   document.getElementById('cissPorta').value.trim(),
-      proxy:   document.getElementById('cissProxy').value.trim().replace(/\/$/, ''),
+      url:       document.getElementById('cissUrl').value.trim(),
+      porta:     document.getElementById('cissPorta').value.trim(),
+      proxy:     document.getElementById('cissProxy').value.trim().replace(/\/$/, ''),
       empresa,
       login,
-      idUsuario: resp.idUsuario || resp.usuario?.idUsuario || null,
-      nomeUsuario: resp.nomeUsuario || resp.usuario?.nome || login
+      authMode:  cissBasicAuth ? 'basic' : 'jwt',
+      idUsuario: jwtResp.idUsuario || jwtResp.idUser || null,
+      nomeUsuario: jwtResp.nomeUsuario || jwtResp.usuario?.nome || login
     };
 
-    // Salva configuração (sem senha)
-    try { localStorage.setItem('cissConfig', JSON.stringify(cissConfig)); } catch(e){}
+    // Salva config (sem senha); salva basicAuth no sessionStorage
+    try {
+      localStorage.setItem('cissConfig', JSON.stringify(cissConfig));
+      if (cissBasicAuth) sessionStorage.setItem('cissBasicAuth', cissBasicAuth);
+    } catch(e){}
 
+    const modoAuth = cissBasicAuth ? 'ð Basic Auth' : 'ð« JWT';
     st.className='ciss-status ciss-ok';
-    st.textContent=`✅ Conectado como ${cissConfig.nomeUsuario}`;
+    st.textContent=`â Conectado como ${cissConfig.nomeUsuario} (${modoAuth})`;
+    dbgLog('CONECTADO', `Modo: ${modoAuth}`, 'OK', cissConfig, false);
 
     fecharModalCiss();
-    document.getElementById('statusLine').textContent = `🔌 CISS conectado — ${cissConfig.nomeUsuario}`;
+    document.getElementById('statusLine').textContent = `ð CISS conectado â ${cissConfig.nomeUsuario}`;
     await carregarListaColetas();
 
   } catch(e) {
+    cissBasicAuth = null;
+    cissToken = null;
     st.className='ciss-status ciss-err';
     if (e.message.includes('Failed to fetch')) {
-      st.textContent = '❌ Servidor não alcançado. Verifique URL e porta.';
+      st.textContent = 'â Servidor nÃ£o alcanÃ§ado. Verifique URL e porta.';
     } else {
-      st.textContent = '❌ ' + e.message + ' — veja o painel 🐛 Debug para detalhes.';
+      st.textContent = 'â ' + e.message;
     }
     document.getElementById('debugPanel').classList.add('show');
-    cissToken = null;
   }
   btn.disabled = false;
 }
 
-// ═══════════════════════════════════════════════════════════════
-// COLETAS DE BALANÇO
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// COLETAS DE BALANÃO
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 async function carregarListaColetas() {
   const lista = document.getElementById('coletaLista');
-  lista.innerHTML = '<div style="color:#2563eb;font-size:13px;padding:10px 0">⏳ Buscando coletas…</div>';
+  lista.innerHTML = '<div style="color:#2563eb;font-size:13px;padding:10px 0">â³ Buscando coletasâ¦</div>';
   document.getElementById('seletorColeta').style.display = 'block';
   document.getElementById('cissEmpresaInfo').textContent = `Empresa ${cissConfig.empresa}`;
 
   try {
     const emp  = cissConfig.empresa;
     const uid  = cissConfig.idUsuario || 1;
-    // Tenta várias combinações de parâmetros
+    // Tenta vÃ¡rias combinaÃ§Ãµes de parÃ¢metros
     const tentativas = [
-      `/lista_coleta_balanco?idEmpresa=${emp}&idUsuario=${uid}`,
-      `/lista_coleta_balanco?idEmpresa=${emp}`,
-      `/lista_coleta_balanco?idEmpresa=${emp}&flagInativo=F`,
-      `/lista_coleta_balanco?idEmpresa=${emp}&status=ATIVA`,
-      `/lista_coleta_balanco`,
-      `/coleta_balanco?idEmpresa=${emp}`,
-      `/balanco?idEmpresa=${emp}`,
+      // API oficial /cissconnect-v1
+      `/cissconnect-v1/api/estoque/balanco?idEmpresa=${emp}`,
+      `/cissconnect-v1/api/balanco/coleta?idEmpresa=${emp}`,
+      `/cissconnect-v1/api/inventario?idEmpresa=${emp}`,
+      `/cissconnect-v1/api/coleta/balanco?idEmpresa=${emp}`,
+      // API interna /ciss-control (JWT)
+      `/ciss-control/lista_coleta_balanco?idEmpresa=${emp}&idUsuario=${uid}`,
+      `/ciss-control/lista_coleta_balanco?idEmpresa=${emp}`,
+      `/ciss-control/lista_coleta_balanco?idEmpresa=${emp}&flagInativo=F`,
+      `/ciss-control/lista_coleta_balanco`,
     ];
 
     let coletas = null;
@@ -548,7 +612,7 @@ async function carregarListaColetas() {
     }
 
     if (!coletas) {
-      lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">❌ Nenhum endpoint respondeu. Último erro: ${ultimoErro}<br><small>Veja os detalhes no painel 🐛 Debug</small></div>`;
+      lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">â Nenhum endpoint respondeu. Ãltimo erro: ${ultimoErro}<br><small>Veja os detalhes no painel ð Debug</small></div>`;
       document.getElementById('debugPanel').classList.add('show');
       return;
     }
@@ -562,14 +626,14 @@ async function carregarListaColetas() {
     }
 
     if (!coletas.length) {
-      lista.innerHTML = `<div style="color:#f59e0b;font-size:13px;padding:10px 0">⚠️ API respondeu mas sem coletas. Crie uma coleta no CISSControl primeiro.<br><small>Veja a resposta completa no 🐛 Debug</small></div>`;
+      lista.innerHTML = `<div style="color:#f59e0b;font-size:13px;padding:10px 0">â ï¸ API respondeu mas sem coletas. Crie uma coleta no CISSControl primeiro.<br><small>Veja a resposta completa no ð Debug</small></div>`;
       document.getElementById('debugPanel').classList.add('show');
       return;
     }
 
     renderizarListaColetas(coletas);
   } catch(e) {
-    lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">❌ Erro ao buscar coletas: ${e.message}</div>`;
+    lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">â Erro ao buscar coletas: ${e.message}</div>`;
   }
 }
 
@@ -577,21 +641,21 @@ function renderizarListaColetas(coletas) {
   const lista = document.getElementById('coletaLista');
   lista.innerHTML = '';
 
-  // Mostra campos disponíveis no debug para análise
+  // Mostra campos disponÃ­veis no debug para anÃ¡lise
   if (coletas.length > 0) {
-    dbgLog('INFO', '/lista_coleta_balanco (campos do 1º objeto)', 'campos', Object.keys(coletas[0]), false);
+    dbgLog('INFO', '/lista_coleta_balanco (campos do 1Âº objeto)', 'campos', Object.keys(coletas[0]), false);
   }
 
   coletas.forEach(c => {
-    // Tenta todos os campos possíveis para ID
+    // Tenta todos os campos possÃ­veis para ID
     const id = c.idListaColetaBalanco || c.idColetaBalanco || c.idColeta || c.idLista || c.id || c.idColetaDadosExterno;
-    // Tenta todos os campos possíveis para nome
+    // Tenta todos os campos possÃ­veis para nome
     const nome = c.nomeColeta || c.descricaoColeta || c.descricao || c.nome || c.titulo || `Coleta #${id}`;
     // Info extra
     const dtInicio = c.dtHrInicio || c.dataInicio || c.dtMovimento || c.dataCriacao || '';
-    const situacao = c.situacao || c.status || c.flagInativo === 'F' ? '🟢 Ativa' : '';
+    const situacao = c.situacao || c.status || c.flagInativo === 'F' ? 'ð¢ Ativa' : '';
     const local = c.localEstoque || c.nomeLocalEstoque || '';
-    const info = [dtInicio ? `Data: ${String(dtInicio).slice(0,16)}` : '', local, situacao].filter(Boolean).join(' · ');
+    const info = [dtInicio ? `Data: ${String(dtInicio).slice(0,16)}` : '', local, situacao].filter(Boolean).join(' Â· ');
     const total = c.totalItens || c.qtdItens || c.quantidadeItens || '';
 
     const div = document.createElement('div');
@@ -605,7 +669,7 @@ function renderizarListaColetas(coletas) {
         <div class="coleta-nome">${nome}</div>
         ${info ? `<div class="coleta-info">${info}</div>` : ''}
       </div>
-      ${total ? `<span class="coleta-badge">${total} itens</span>` : '<span class="coleta-badge">Selecionar →</span>'}
+      ${total ? `<span class="coleta-badge">${total} itens</span>` : '<span class="coleta-badge">Selecionar â</span>'}
     `;
     div.addEventListener('click', () => selecionarColeta(div, id, nome, c));
     lista.appendChild(div);
@@ -630,25 +694,27 @@ async function recarregarColetas() {
 async function carregarColetaSelecionada() {
   if (!coletaSelecionada) return;
   const btn = document.getElementById('btnCarregarColeta');
-  btn.disabled = true; btn.textContent = '⏳ Carregando…';
+  btn.disabled = true; btn.textContent = 'â³ Carregandoâ¦';
 
   try {
-    // Tenta várias formas do endpoint de itens
+    // Tenta vÃ¡rias formas do endpoint de itens
     let itensCiss = null;
     const id = coletaSelecionada.id;
     const empresa = cissConfig.empresa;
 
     const tentativas = [
-      `/lista_coleta_balanco/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta_balanco/itens?idColeta=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta/itens?idLista=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta/itens?idColeta=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta/itens/${id}?idEmpresa=${empresa}`,
-      `/lista_coleta_balanco/${id}/itens?idEmpresa=${empresa}`,
-      `/coleta_item?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
-      `/item_coleta_balanco?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
-      `/lista_coleta_usuario?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      // API oficial /cissconnect-v1
+      `/cissconnect-v1/api/estoque/balanco/${id}/itens?idEmpresa=${empresa}`,
+      `/cissconnect-v1/api/balanco/coleta/${id}/itens?idEmpresa=${empresa}`,
+      `/cissconnect-v1/api/coleta/${id}/itens?idEmpresa=${empresa}`,
+      // API interna /ciss-control
+      `/ciss-control/lista_coleta_balanco/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta_balanco/itens?idColeta=${id}&idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta/itens?idLista=${id}&idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta/itens/${id}?idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta_balanco/${id}/itens?idEmpresa=${empresa}`,
+      `/ciss-control/lista_coleta_usuario?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
     ];
 
     for (const t of tentativas) {
@@ -657,7 +723,7 @@ async function carregarColetaSelecionada() {
 
     if (!itensCiss) {
       document.getElementById('debugPanel').classList.add('show');
-      throw new Error('Nenhum endpoint de itens respondeu. Verifique o painel 🐛 Debug.');
+      throw new Error('Nenhum endpoint de itens respondeu. Verifique o painel ð Debug.');
     }
 
     // Normaliza array
@@ -670,17 +736,17 @@ async function carregarColetaSelecionada() {
 
     if (!itensCiss.length) {
       document.getElementById('debugPanel').classList.add('show');
-      throw new Error('Coleta sem itens. Veja o 🐛 Debug para ver a resposta da API.');
+      throw new Error('Coleta sem itens. Veja o ð Debug para ver a resposta da API.');
     }
 
     // Log dos campos do primeiro item para debug
-    if (itensCiss.length > 0) dbgLog('INFO', 'Campos do item (1º)', 'campos', Object.keys(itensCiss[0]), false);
+    if (itensCiss.length > 0) dbgLog('INFO', 'Campos do item (1Âº)', 'campos', Object.keys(itensCiss[0]), false);
 
     // Mapeia para o formato interno do app
     itens = itensCiss.map(i => ({
       codigo:       String(i.idProduto || i.codigoProduto || i.codigo || i.id || ''),
       idSubproduto: i.idSubproduto || i.idSubProduto || 0,
-      codForn:      i.codFornecedor || i.codigoFornecedor || i.codForn || i.idFornecedor || '—',
+      codForn:      i.codFornecedor || i.codigoFornecedor || i.codForn || i.idFornecedor || 'â',
       referencia:   i.referencia || i.codReferencia || i.codigoReferencia || '',
       descricao:    i.descricaoProduto || i.nomeProduto || i.descricao || i.nome || i.produto || '',
       unidade:      i.siglaUnidade || i.unidade || i.sigla || 'UN',
@@ -691,7 +757,7 @@ async function carregarColetaSelecionada() {
     dadosConferencia = {};
 
     document.getElementById('statusLine').textContent =
-      `✅ ${itens.length} itens carregados — ${coletaSelecionada.nome}`;
+      `â ${itens.length} itens carregados â ${coletaSelecionada.nome}`;
     document.getElementById('buscaCard').style.display  = 'block';
     document.getElementById('tabelaWrap').style.display = 'block';
     document.getElementById('btnEnviarCard').style.display = 'block';
@@ -701,12 +767,12 @@ async function carregarColetaSelecionada() {
     alert('Erro ao carregar itens: ' + e.message);
   }
 
-  btn.disabled = false; btn.textContent = 'Carregar itens →';
+  btn.disabled = false; btn.textContent = 'Carregar itens â';
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // ENVIAR AO CISS
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 async function enviarAoCiss() {
   if (!cissToken || !coletaSelecionada) return;
 
@@ -715,7 +781,7 @@ async function enviarAoCiss() {
 
   const st = document.getElementById('envioStatus');
   st.className = 'ciss-status ciss-info';
-  st.textContent = `⏳ Enviando ${contados.length} item(ns) ao CISS…`;
+  st.textContent = `â³ Enviando ${contados.length} item(ns) ao CISSâ¦`;
 
   const payload = {
     idListaColetaBalanco: coletaSelecionada.id,
@@ -745,16 +811,16 @@ async function enviarAoCiss() {
 
   if (enviado) {
     st.className = 'ciss-status ciss-ok';
-    st.textContent = `✅ Conferência enviada com sucesso para a coleta "${coletaSelecionada.nome}"!`;
+    st.textContent = `â ConferÃªncia enviada com sucesso para a coleta "${coletaSelecionada.nome}"!`;
   } else {
     st.className = 'ciss-status ciss-err';
-    st.textContent = '❌ Não foi possível enviar. Tente "Salvar JSON" e importe manualmente no CISS.';
+    st.textContent = 'â NÃ£o foi possÃ­vel enviar. Tente "Salvar JSON" e importe manualmente no CISS.';
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // RENDERIZAR TABELA
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 function renderizarItens(lista) {
   if (lista === undefined) lista = itens;
   const tbody = document.getElementById('listaItens');
@@ -767,7 +833,7 @@ function renderizarItens(lista) {
     let trCls = '';
     if (contado !== '') trCls = diferenca === 0 ? 'ok' : 'erro';
 
-    let difCell = '<span style="color:#bbb">—</span>';
+    let difCell = '<span style="color:#bbb">â</span>';
     if (diferenca !== null) {
       let cls = 'dif-zero', sinal = '';
       if (diferenca > 0) { cls = 'dif-pos'; sinal = '+'; }
@@ -781,7 +847,7 @@ function renderizarItens(lista) {
     tbody.innerHTML += `
       <tr class="${trCls}">
         <td class="cod-cell">${item.codigo}</td>
-        <td class="cod-cell">${item.codForn || '—'}</td>
+        <td class="cod-cell">${item.codForn || 'â'}</td>
         <td class="col-desc">${item.descricao}${descExtra}</td>
         <td>${item.unidade}</td>
         <td style="color:#374151">${sistFmt}</td>
@@ -823,11 +889,11 @@ function filtrarItens() {
   renderizarItens(lista);
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // PDF IMPORT (fallback)
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 async function lerPDF(file) {
-  document.getElementById('statusLine').textContent = '⏳ Lendo PDF…';
+  document.getElementById('statusLine').textContent = 'â³ Lendo PDFâ¦';
   const reader = new FileReader();
   reader.onload = async function() {
     const typedArray = new Uint8Array(this.result);
@@ -854,8 +920,8 @@ async function lerPDF(file) {
 
 function processarLinhasPDF(linhas) {
   itens = [];
-  const ignorar = new RegExp('FICHA DE CONFER|Empresa:|Gerado em|Total de itens|Cód\\. Forn\\.|Qtd\\. Contada|Diferença|Galpão do Aço|Página \\d|Conferido por|Data da confer|Responsável|JOCEC.*MATRIZ|MATRIZ.*JOCEC','i');
-  const re = /^(\d+)\s+([—–]|[A-Z0-9]+)\s+(.+?)\s+(UN|PE)\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/;
+  const ignorar = new RegExp('FICHA DE CONFER|Empresa:|Gerado em|Total de itens|CÃ³d\\. Forn\\.|Qtd\\. Contada|DiferenÃ§a|GalpÃ£o do AÃ§o|PÃ¡gina \\d|Conferido por|Data da confer|ResponsÃ¡vel|JOCEC.*MATRIZ|MATRIZ.*JOCEC','i');
+  const re = /^(\d+)\s+([ââ]|[A-Z0-9]+)\s+(.+?)\s+(UN|PE)\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/;
 
   linhas.forEach(linha => {
     if (ignorar.test(linha)) return;
@@ -877,23 +943,23 @@ function processarLinhasPDF(linhas) {
   itens = itens.filter((item,idx,self) => idx === self.findIndex(i => i.codigo === item.codigo));
 
   if (!itens.length) {
-    document.getElementById('statusLine').textContent = '❌ Nenhum item encontrado no PDF';
-    alert('Nenhum produto encontrado.\nAbra o console (F12) para diagnóstico.');
+    document.getElementById('statusLine').textContent = 'â Nenhum item encontrado no PDF';
+    alert('Nenhum produto encontrado.\nAbra o console (F12) para diagnÃ³stico.');
     return;
   }
 
   origemDados = 'pdf';
   dadosConferencia = {};
-  document.getElementById('statusLine').textContent = `✅ ${itens.length} itens importados via PDF`;
+  document.getElementById('statusLine').textContent = `â ${itens.length} itens importados via PDF`;
   document.getElementById('buscaCard').style.display   = 'block';
   document.getElementById('tabelaWrap').style.display  = 'block';
   document.getElementById('btnEnviarCard').style.display = 'none';
   renderizarItens();
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // SALVAR PDF / JSON
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 function salvarJSON() {
   if (!itens.length) { alert('Nenhum dado para salvar.'); return; }
   const saida = {
@@ -922,9 +988,9 @@ function salvarJSON() {
 
 function salvarPDF() {
   if (!itens.length) { alert('Nenhum dado para salvar.'); return; }
-  const conferente  = document.getElementById('conferente').value || '—';
-  const data        = document.getElementById('data').value       || '—';
-  const observacoes = document.getElementById('observacoes').value || '—';
+  const conferente  = document.getElementById('conferente').value || 'â';
+  const data        = document.getElementById('data').value       || 'â';
+  const observacoes = document.getElementById('observacoes').value || 'â';
 
   let linhas = '';
   itens.forEach(item => {
@@ -934,39 +1000,40 @@ function salvarPDF() {
     const difStr = typeof dif === 'number' ? (dif > 0 ? '+'+dif : String(dif)) : '';
     const cor = c === undefined ? 'white' : dif === 0 ? '#dcfce7' : '#fee2e2';
     linhas += `<tr style="background:${cor}">
-      <td>${item.codigo}</td><td>${item.codForn||'—'}</td>
+      <td>${item.codigo}</td><td>${item.codForn||'â'}</td>
       <td>${item.referencia||''}</td><td>${item.descricao}</td><td>${item.unidade}</td>
-      <td style="text-align:right">${item.sistema.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
-      <td style="text-align:right;font-weight:bold">${qtd!==''?qtd:'—'}</td>
-      <td style="text-align:right">${difStr||'—'}</td>
+      <td style="text-align:right">${item.sistema.toLocaleString('pt-BR',{minimumFractionDigits:(2})}</td>
+      <td style="text-align:right;font-weight:bold">${qtd!==''?qtd:'â'}</td>
+      <td style="text-align:right">${difStr||'â'}</td>
     </tr>`;
   });
 
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
-<title>Conferência</title><style>
+<title>ConferÃªncia</title><style>
 body{font-family:Arial;padding:28px;font-size:12px}h2{margin-bottom:6px}
 .meta{color:#555;margin-bottom:18px;font-size:12px}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 9px}
 th{background:#1e3a5f;color:white;text-align:left}
 @media print{.nprint{display:none}}
 </style></head><body>
-<h2>Conferência de Estoque — Relatório Final</h2>
+<h2>ConferÃªncia de Estoque â RelatÃ³rio Final</h2>
 <div class="meta"><b>Conferido por:</b> ${conferente} &nbsp;|&nbsp; <b>Data:</b> ${data}<br>
-<b>Coleta:</b> ${coletaSelecionada?.nome||origemDados||'—'} &nbsp;|&nbsp; <b>Observações:</b> ${observacoes}</div>
+<b>Coleta:</b> ${coletaSelecionada?.nome||origemDados||'â'} &nbsp;|&nbsp; <b>ObservaÃ§Ãµes:</b> ${observacoes}</div>
+
 <table><thead><tr>
-  <th>Cód.</th><th>Cód. Forn.</th><th>Referência</th><th>Descrição</th><th>Un.</th>
-  <th>Est. Sist.</th><th>Qtd. Contada</th><th>Diferença</th>
+  <th>CÃ³d.</th><th>CÃ³d. Forn.</th><th>ReferÃªncia</th><th>DescriÃ§Ã£o</th><th>Un.</th>
+  <th>Est. Sist.</th><th>Qtd. Contada</th><th>DiferenÃ§a</th>
 </tr></thead><tbody>${linhas}</tbody></table><br>
-<button class="nprint" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+<button class="nprint" onclick="window.print()">ð¨ï¸ Imprimir / Salvar PDF</button>
 </body></html>`;
 
   const w = window.open('','_blank');
   w.document.write(html); w.document.close();
 }
 
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 // INIT
-// ═══════════════════════════════════════════════════════════════
+// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 try { dadosConferencia = JSON.parse(localStorage.getItem('conferenciaDados')||'{}'); } catch(e){}
 try {
   const cfg = JSON.parse(localStorage.getItem('cissConfig')||'{}');
