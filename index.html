@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Conferência de Estoque</title>
-
-  <!-- PWA -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1e3a5f">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,178 +11,188 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Conferência">
   <link rel="apple-touch-icon" href="icon-192.png">
-
-  <!-- pdf.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #f0f2f5; padding: 16px; }
-    .container { max-width: 1400px; margin: auto; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+    body{background:#f0f2f5;padding:14px;padding-bottom:40px}
+    .container{max-width:1400px;margin:auto}
 
-    /* ── Cabeçalho ──────────────────────────────────────── */
-    .header-card {
-      background: white; border-radius: 16px; padding: 20px 24px;
-      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-    }
-    .header-top {
-      display: flex; justify-content: space-between;
-      align-items: flex-start; flex-wrap: wrap; gap: 14px;
-    }
-    h1 { font-size: 22px; color: #111; margin-bottom: 4px; }
-    .subtitle { color: #777; font-size: 13px; }
-    .status-import { font-size: 13px; font-weight: bold; color: #16a34a; margin-top: 4px; min-height: 18px; }
-    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    button {
-      padding: 10px 18px; border-radius: 10px; border: none;
-      font-weight: bold; font-size: 13px; cursor: pointer; color: white; background: #111;
-    }
-    button:hover { opacity: 0.85; }
-    button:active { opacity: 0.7; transform: scale(0.98); }
-    .btn-verde { background: #16a34a; }
-    .btn-azul  { background: #2563eb; }
+    /* ── Cards ─────────────────────────────────────── */
+    .card{background:white;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07)}
 
-    /* Banner instalação PWA */
-    #installBanner {
-      display: none;
-      background: #1e3a5f; color: white; border-radius: 12px;
-      padding: 12px 16px; margin-top: 12px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; font-size: 13px;
-    }
-    #installBanner button {
-      background: #16a34a; padding: 8px 16px; font-size: 12px;
-    }
-    #installBanner .close-banner {
-      background: transparent; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px; font-size: 12px;
-    }
+    /* ── Header ─────────────────────────────────────── */
+    .header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+    h1{font-size:20px;color:#111;margin-bottom:3px}
+    .subtitle{color:#777;font-size:13px}
+    .status-line{font-size:13px;font-weight:bold;color:#16a34a;margin-top:3px;min-height:18px}
+    .btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-    /* ── Progresso ──────────────────────────────────────── */
-    .progresso-wrap { margin-top: 14px; }
-    .progresso-bg { background: #e5e7eb; border-radius: 99px; height: 7px; overflow: hidden; }
-    .progresso-fill { background: #16a34a; height: 100%; border-radius: 99px; transition: width .4s; }
-    .progresso-txt { font-size: 12px; color: #666; margin-top: 5px; }
+    /* ── Botões ─────────────────────────────────────── */
+    button{padding:9px 16px;border-radius:10px;border:none;font-weight:bold;font-size:13px;cursor:pointer;color:white;background:#111;transition:opacity .15s}
+    button:hover{opacity:.85}
+    button:active{opacity:.7;transform:scale(.98)}
+    button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .btn-verde{background:#16a34a}
+    .btn-azul{background:#2563eb}
+    .btn-laranja{background:#ea580c}
+    .btn-cinza{background:#6b7280}
+    .btn-outline{background:white;color:#1e3a5f;border:1.5px solid #1e3a5f}
+    .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
 
-    /* ── Busca ──────────────────────────────────────────── */
-    .busca-card {
-      background: white; border-radius: 12px; padding: 12px 16px;
-      margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .busca-card input {
-      width: 100%; padding: 10px 14px; border-radius: 10px;
-      border: 1px solid #ddd; font-size: 14px;
-    }
-    .busca-card input:focus { outline: none; border-color: #2563eb; }
+    /* ── Progresso ─────────────────────────────────────── */
+    .prog-wrap{margin-top:12px}
+    .prog-bg{background:#e5e7eb;border-radius:99px;height:7px;overflow:hidden}
+    .prog-fill{background:#16a34a;height:100%;border-radius:99px;transition:width .4s}
+    .prog-txt{font-size:12px;color:#666;margin-top:4px}
 
-    /* ── Tabela ─────────────────────────────────────────── */
-    .tabela-wrap {
-      background: white; border-radius: 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-      overflow-x: auto; margin-bottom: 14px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 650px; }
-    thead tr { background: #1e3a5f; color: white; }
-    thead th { padding: 11px 12px; text-align: left; font-weight: 600; white-space: nowrap; }
-    tbody tr { border-bottom: 1px solid #f0f0f0; }
-    tbody tr:hover { background: #f9fafb; }
-    tbody td { padding: 8px 12px; vertical-align: middle; }
+    /* ── Banner PWA ─────────────────────────────────────── */
+    #installBanner{display:none;background:#1e3a5f;color:white;border-radius:12px;padding:10px 16px;margin-top:10px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+    #installBanner button{background:#16a34a;padding:7px 14px;font-size:12px}
+    .btn-close-banner{background:transparent!important;border:1px solid rgba(255,255,255,.4)!important;padding:6px 12px!important;font-size:12px!important}
 
-    .col-desc { min-width: 200px; }
-    .col-qtd  { width: 120px; }
+    /* ── Painel CISS ─────────────────────────────────────── */
+    #painelCiss{display:none}
+    .ciss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+    .field-group label{display:block;font-size:11px;color:#555;margin-bottom:3px;font-weight:bold}
+    .field-group input{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #ddd;font-size:13px}
+    .field-group input:focus{outline:none;border-color:#2563eb}
+    .ciss-status{font-size:13px;margin-top:8px;min-height:20px;font-weight:bold}
+    .ciss-ok{color:#16a34a}
+    .ciss-err{color:#dc2626}
+    .ciss-info{color:#2563eb}
 
-    .qtd-input {
-      width: 100%; padding: 7px 10px; border-radius: 8px;
-      border: 1.5px solid #ddd; font-size: 15px; font-weight: bold;
-      text-align: center; background: #f9fafb;
-      /* Melhor para toque no mobile */
-      -webkit-appearance: none;
-    }
-    .qtd-input:focus { outline: none; border-color: #2563eb; background: white; }
+    /* ── Seletor de coleta ─────────────────────────────────────── */
+    #seletorColeta{display:none}
+    .coleta-lista{display:grid;gap:8px;margin-top:10px}
+    .coleta-item{border:1.5px solid #ddd;border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:space-between}
+    .coleta-item:hover{border-color:#2563eb;background:#eff6ff}
+    .coleta-item.selecionada{border-color:#16a34a;background:#f0fdf4}
+    .coleta-nome{font-weight:bold;font-size:14px;color:#111}
+    .coleta-info{font-size:12px;color:#666;margin-top:2px}
+    .coleta-badge{font-size:11px;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:3px 8px;white-space:nowrap}
 
-    tr.ok   { background: #f0fdf4 !important; }
-    tr.erro { background: #fef2f2 !important; }
+    /* ── Busca ─────────────────────────────────────── */
+    #buscaCard{display:none}
+    #buscaCard input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #ddd;font-size:14px}
+    #buscaCard input:focus{outline:none;border-color:#2563eb}
 
-    .dif-zero { color: #16a34a; font-weight: bold; }
-    .dif-pos  { color: #b45309; font-weight: bold; }
-    .dif-neg  { color: #dc2626; font-weight: bold; }
-    .cod-cell { color: #6b7280; font-size: 12px; white-space: nowrap; }
-    .num-sist { color: #374151; }
+    /* ── Tabela ─────────────────────────────────────── */
+    #tabelaWrap{display:none;background:white;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.07);overflow-x:auto;margin-bottom:14px}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+    thead tr{background:#1e3a5f;color:white}
+    thead th{padding:11px 12px;text-align:left;font-weight:600;white-space:nowrap}
+    tbody tr{border-bottom:1px solid #f0f0f0}
+    tbody tr:hover{background:#f9fafb}
+    tbody td{padding:8px 12px;vertical-align:middle}
+    .col-desc{min-width:200px}
+    .col-qtd{width:120px}
+    .qtd-input{width:100%;padding:7px 10px;border-radius:8px;border:1.5px solid #ddd;font-size:14px;font-weight:bold;text-align:center;background:#f9fafb;-webkit-appearance:none}
+    .qtd-input:focus{outline:none;border-color:#2563eb;background:white}
+    tr.ok{background:#f0fdf4!important}
+    tr.erro{background:#fef2f2!important}
+    .dif-zero{color:#16a34a;font-weight:bold}
+    .dif-pos{color:#b45309;font-weight:bold}
+    .dif-neg{color:#dc2626;font-weight:bold}
+    .cod-cell{color:#6b7280;font-size:12px;white-space:nowrap}
 
-    /* ── Rodapé ─────────────────────────────────────────── */
-    .rodape-card {
-      background: white; border-radius: 16px; padding: 20px 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-    }
-    .rodape-card h2 { margin-bottom: 12px; font-size: 16px; }
-    .rodape-card textarea {
-      width: 100%; padding: 10px 14px; border-radius: 10px;
-      border: 1px solid #ddd; font-size: 13px; resize: vertical;
-    }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin-top: 14px;
-    }
-    .form-grid label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
-    .form-grid input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid #ddd; font-size: 14px;
+    /* ── Modal ─────────────────────────────────────── */
+    .modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center;padding:16px}
+    .modal-bg.show{display:flex}
+    .modal{background:white;border-radius:20px;padding:24px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .modal h2{font-size:18px;margin-bottom:16px;color:#111}
+    .modal .field-group{margin-bottom:12px}
+    .modal-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .modal-btns button{flex:1;min-width:100px}
+
+    /* ── Rodapé form ─────────────────────────────────────── */
+    .rodape-card h2{margin-bottom:12px;font-size:16px}
+    .rodape-card textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #ddd;font-size:13px;resize:vertical}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+    .form-grid label{display:block;font-size:12px;color:#555;margin-bottom:4px}
+    .form-grid input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #ddd;font-size:14px}
+
+    /* ── Tag de origem ─────────────────────────────────────── */
+    .tag-ciss{background:#dbeafe;color:#1e40af;font-size:11px;border-radius:6px;padding:2px 8px;font-weight:bold}
+    .tag-pdf{background:#fef9c3;color:#92400e;font-size:11px;border-radius:6px;padding:2px 8px;font-weight:bold}
+
+    /* ── Responsivo ─────────────────────────────────────── */
+    @media(max-width:600px){
+      body{padding:10px;padding-bottom:32px}
+      h1{font-size:17px}
+      thead th:nth-child(2){display:none}
+      tbody td:nth-child(2){display:none}
     }
 
-    /* Mobile: padding extra para barra do sistema */
-    @media (max-width: 600px) {
-      body { padding: 12px 10px; padding-bottom: 32px; }
-      h1   { font-size: 18px; }
-      thead th:nth-child(2) { display: none; }
-      tbody td:nth-child(2) { display: none; }
-    }
+    /* ── Debug Panel ─────────────────────────────────────── */
+    #debugPanel{display:none;position:fixed;bottom:0;left:0;right:0;height:50vh;background:#0f172a;color:#e2e8f0;font-family:monospace;font-size:11px;z-index:999;overflow:auto;padding:10px;border-top:3px solid #2563eb}
+    #debugPanel.show{display:block}
+    #debugToggle{position:fixed;bottom:10px;right:10px;background:#0f172a;color:#94a3b8;border:1px solid #334155;padding:6px 10px;font-size:11px;border-radius:8px;cursor:pointer;z-index:1000;font-weight:bold}
+    .dbg-req{color:#60a5fa;margin-top:10px;font-weight:bold}
+    .dbg-ok{color:#34d399}
+    .dbg-err{color:#f87171}
+    .dbg-json{color:#fbbf24;white-space:pre-wrap;word-break:break-all;margin-left:10px;margin-top:4px;background:#1e293b;padding:8px;border-radius:6px;font-size:10px}
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- Cabeçalho -->
-  <div class="header-card">
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="card">
     <div class="header-top">
       <div>
         <h1>📋 Conferência de Estoque</h1>
-        <div class="subtitle">Importe a Ficha de Conferência em PDF para iniciar</div>
-        <div class="status-import" id="statusImport"></div>
+        <div class="subtitle">Conecte ao CISS ou importe PDF</div>
+        <div class="status-line" id="statusLine"></div>
       </div>
       <div class="btn-group">
+        <button class="btn-outline" onclick="abrirModalCiss()">🔌 Conectar CISS</button>
         <label style="cursor:pointer">
           <input type="file" id="pdfInput" accept="application/pdf" hidden>
           <button onclick="document.getElementById('pdfInput').click()">📄 Importar PDF</button>
         </label>
-        <button class="btn-verde" onclick="salvarPDF()">✅ Salvar em PDF</button>
-        <button class="btn-azul"  onclick="salvarJSON()">💾 Salvar JSON</button>
+        <button class="btn-verde" onclick="salvarPDF()">✅ Salvar PDF</button>
+        <button class="btn-azul" onclick="salvarJSON()">💾 JSON</button>
       </div>
     </div>
 
-    <!-- Banner de instalação PWA -->
-    <div id="installBanner" style="display:none">
-      <span>📱 Instale o app no seu Android para usar offline!</span>
+    <div id="installBanner">
+      <span>📱 Instale o app no Android para usar offline!</span>
       <div style="display:flex;gap:8px">
-        <button onclick="instalarPWA()">Instalar App</button>
-        <button class="close-banner" onclick="document.getElementById('installBanner').style.display='none'">Agora não</button>
+        <button onclick="instalarPWA()">Instalar</button>
+        <button class="btn-close-banner" onclick="document.getElementById('installBanner').style.display='none'">Agora não</button>
       </div>
     </div>
 
-    <div class="progresso-wrap" id="progressoWrap" style="display:none">
-      <div class="progresso-bg">
-        <div class="progresso-fill" id="progressoFill" style="width:0%"></div>
-      </div>
-      <div class="progresso-txt" id="progressoTxt"></div>
+    <div class="prog-wrap" id="progWrap" style="display:none">
+      <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="prog-txt" id="progTxt"></div>
     </div>
   </div>
 
-  <!-- Busca -->
-  <div class="busca-card" id="buscaCard" style="display:none">
-    <input type="text" id="busca" placeholder="🔍 Pesquisar por código ou descrição..." oninput="filtrarItens()">
+  <!-- ── Seletor de Coleta CISS ─────────────────────────────────────── -->
+  <div class="card" id="seletorColeta">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:4px">
+      <div>
+        <strong style="font-size:15px">Coletas de Balanço disponíveis</strong>
+        <div style="font-size:12px;color:#666;margin-top:2px" id="cissEmpresaInfo"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm btn-cinza" onclick="recarregarColetas()">🔄 Atualizar</button>
+        <button class="btn-sm btn-laranja" id="btnCarregarColeta" onclick="carregarColetaSelecionada()" disabled>Carregar itens →</button>
+      </div>
+    </div>
+    <div class="coleta-lista" id="coletaLista">
+      <div style="color:#999;font-size:13px;padding:12px 0">Nenhuma coleta encontrada.</div>
+    </div>
   </div>
 
-  <!-- Tabela -->
-  <div class="tabela-wrap" id="tabelaWrap" style="display:none">
+  <!-- ── Busca ─────────────────────────────────────── -->
+  <div class="card" id="buscaCard">
+    <input type="text" id="busca" placeholder="🔍 Pesquisar por código, referência ou descrição..." oninput="filtrarItens()">
+  </div>
+
+  <!-- ── Tabela ─────────────────────────────────────── -->
+  <div id="tabelaWrap">
     <table>
       <thead>
         <tr>
@@ -201,8 +209,35 @@
     </table>
   </div>
 
-  <!-- Rodapé -->
-  <div class="rodape-card">
+  <!-- ── Botão Enviar ao CISS ─────────────────────────────────────── -->
+  <div class="card" id="btnEnviarCard" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <strong style="font-size:15px">Enviar conferência ao CISS</strong>
+        <div style="font-size:12px;color:#666;margin-top:2px">Os dados contados serão gravados na coleta de balanço selecionada</div>
+      </div>
+      <button class="btn-verde" style="padding:12px 24px;font-size:14px" onclick="enviarAoCiss()">
+        📤 Finalizar e enviar ao CISS
+      </button>
+    </div>
+    <div class="ciss-status" id="envioStatus"></div>
+  </div>
+
+  <!-- ── Debug Panel ─────────────────────────────────────── -->
+  <div id="debugPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #334155;margin-bottom:8px">
+      <span style="color:#60a5fa;font-weight:bold">🐛 Log de chamadas API</span>
+      <div style="display:flex;gap:8px">
+        <button onclick="document.getElementById('debugLog').innerHTML=''" style="background:#334155;color:#e2e8f0;padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer">Limpar</button>
+        <button onclick="toggleDebug()" style="background:#334155;color:#e2e8f0;padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer">✕ Fechar</button>
+      </div>
+    </div>
+    <div id="debugLog"></div>
+  </div>
+  <button id="debugToggle" onclick="toggleDebug()">🐛 Debug</button>
+
+  <!-- ── Rodapé ─────────────────────────────────────── -->
+  <div class="card rodape-card">
     <h2>Observações</h2>
     <textarea id="observacoes" rows="3" placeholder="Digite observações da conferência..."></textarea>
     <div class="form-grid">
@@ -216,28 +251,73 @@
       </div>
     </div>
   </div>
+</div>
 
+<!-- ── Modal Conexão CISS ─────────────────────────────────────── -->
+<div class="modal-bg" id="modalCiss">
+  <div class="modal">
+    <h2>🔌 Conectar ao CISS</h2>
+
+    <div class="ciss-grid">
+      <div class="field-group" style="grid-column:1/-1">
+        <label>URL do Servidor</label>
+        <input type="text" id="cissUrl" placeholder="vlxrr.dyndns.org" value="">
+      </div>
+      <div class="field-group">
+        <label>Porta</label>
+        <input type="number" id="cissPorta" placeholder="4664" value="4664">
+      </div>
+      <div class="field-group">
+        <label>Empresa (ID)</label>
+        <input type="number" id="cissEmpresa" placeholder="1" value="1">
+      </div>
+      <div class="field-group">
+        <label>Login</label>
+        <input type="text" id="cissLogin" placeholder="usuário">
+      </div>
+      <div class="field-group">
+        <label>Senha</label>
+        <input type="password" id="cissSenha" placeholder="senha">
+      </div>
+      <div class="field-group" style="grid-column:1/-1">
+        <label>🌐 URL do Proxy Cloudflare <span style="font-weight:normal;color:#888">(cole aqui após criar o Worker)</span></label>
+        <input type="text" id="cissProxy" placeholder="https://meu-proxy.SEU-USUARIO.workers.dev">
+      </div>
+    </div>
+
+    <div class="ciss-status" id="modalStatus"></div>
+
+    <div class="modal-btns">
+      <button class="btn-cinza" onclick="fecharModalCiss()">Cancelar</button>
+      <button class="btn-azul" id="btnTestar" onclick="testarConexao()">🔍 Testar conexão</button>
+      <button class="btn-verde" id="btnConectar" onclick="conectarCiss()" disabled>✅ Conectar</button>
+    </div>
+  </div>
 </div>
 
 <script>
-// ─── Estado ──────────────────────────────────────────────────────────────────
-let itens = [];
+// ═══════════════════════════════════════════════════════════════
+// ESTADO GLOBAL
+// ═══════════════════════════════════════════════════════════════
+let itens            = [];
 let dadosConferencia = {};
+let cissToken        = null;
+let cissConfig       = {};
+let coletaSelecionada = null;
+let origemDados      = null; // 'ciss' | 'pdf'
 
-// ─── PWA: captura evento de instalação ───────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// PWA
+// ═══════════════════════════════════════════════════════════════
 let deferredPrompt = null;
-
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
+  e.preventDefault(); deferredPrompt = e;
   document.getElementById('installBanner').style.display = 'flex';
 });
-
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBanner').style.display = 'none';
   deferredPrompt = null;
 });
-
 function instalarPWA() {
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
@@ -247,7 +327,434 @@ function instalarPWA() {
   });
 }
 
-// ─── Renderizar tabela ────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// MODAL CISS
+// ═══════════════════════════════════════════════════════════════
+function abrirModalCiss() {
+  // Preenche com valores salvos
+  if (cissConfig.url)     document.getElementById('cissUrl').value     = cissConfig.url;
+  if (cissConfig.porta)   document.getElementById('cissPorta').value   = cissConfig.porta;
+  if (cissConfig.empresa) document.getElementById('cissEmpresa').value = cissConfig.empresa;
+  if (cissConfig.login)   document.getElementById('cissLogin').value   = cissConfig.login;
+  if (cissConfig.proxy)   document.getElementById('cissProxy').value   = cissConfig.proxy;
+  document.getElementById('modalStatus').textContent = '';
+  document.getElementById('btnConectar').disabled = !cissToken;
+  document.getElementById('modalCiss').classList.add('show');
+}
+function fecharModalCiss() {
+  document.getElementById('modalCiss').classList.remove('show');
+}
+
+function baseUrl() {
+  // 1. Proxy Cloudflare configurado → usa direto (sem CORS)
+  const proxy = (cissConfig.proxy || document.getElementById('cissProxy')?.value || '').trim().replace(/\/$/, '');
+  if (proxy) return proxy;
+
+  // 2. Servido pelo proxy local (não github.io nem file://) → usa rota relativa
+  const h = window.location.hostname;
+  if (h && h !== '' && !h.includes('github.io') && window.location.protocol !== 'file:') {
+    return '/ciss-proxy';
+  }
+
+  // 3. Conexão direta (pode ter CORS em HTTPS)
+  const url   = document.getElementById('cissUrl').value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const porta = document.getElementById('cissPorta').value.trim() || '4664';
+  return `http://${url}:${porta}/ciss-control`;
+}
+
+// ─── Debug helpers ───────────────────────────────────────────────
+function dbgLog(method, path, status, data, isErr) {
+  const log = document.getElementById('debugLog');
+  if (!log) return;
+  const ts = new Date().toLocaleTimeString('pt-BR');
+  const cls = isErr ? 'dbg-err' : 'dbg-ok';
+  let body = '';
+  try { body = JSON.stringify(data, null, 2); } catch(e) { body = String(data); }
+  log.innerHTML += `<div class="dbg-req">[${ts}] ${method} ${path}</div>
+<div class="${cls}">→ ${status}</div>
+<div class="dbg-json">${body.slice(0, 3000)}${body.length > 3000 ? '\n… (truncado)' : ''}</div>`;
+  log.scrollTop = log.scrollHeight;
+}
+function toggleDebug() {
+  const p = document.getElementById('debugPanel');
+  p.classList.toggle('show');
+}
+
+async function cissFetch(path, opts = {}) {
+  const url = baseUrl() + path;
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (cissToken) headers['Authorization'] = `Bearer ${cissToken}`;
+  const method = (opts.method || 'GET').toUpperCase();
+  try {
+    const resp = await fetch(url, { ...opts, headers });
+    if (!resp.ok) {
+      const txt = await resp.text().catch(() => '');
+      dbgLog(method, path, `HTTP ${resp.status}`, txt, true);
+      throw new Error(`HTTP ${resp.status}: ${txt.slice(0, 200)}`);
+    }
+    const ct = resp.headers.get('content-type') || '';
+    const data = ct.includes('application/json') ? await resp.json() : await resp.text();
+    dbgLog(method, path, `${resp.status} OK`, data, false);
+    return data;
+  } catch(e) {
+    if (!e.message.startsWith('HTTP ')) dbgLog(method, path, 'ERRO REDE', e.message, true);
+    throw e;
+  }
+}
+
+async function testarConexao() {
+  const st = document.getElementById('modalStatus');
+  const btn = document.getElementById('btnTestar');
+  st.className = 'ciss-status ciss-info';
+  st.textContent = '⏳ Testando conexão…';
+  btn.disabled = true;
+  try {
+    await cissFetch('/actuator/health');
+    st.className = 'ciss-status ciss-ok';
+    st.textContent = '✅ Servidor acessível! Agora clique em Conectar.';
+    document.getElementById('btnConectar').disabled = false;
+  } catch(e) {
+    st.className = 'ciss-status ciss-err';
+    if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError')) {
+      st.textContent = '❌ Não foi possível alcançar o servidor. Verifique URL, porta e se o CISS está online. (Pode ser bloqueio CORS — veja instruções abaixo)';
+    } else {
+      st.textContent = '❌ ' + e.message;
+    }
+    document.getElementById('btnConectar').disabled = false; // deixa tentar mesmo assim
+  }
+  btn.disabled = false;
+}
+
+async function conectarCiss() {
+  const st  = document.getElementById('modalStatus');
+  const btn = document.getElementById('btnConectar');
+  const login   = document.getElementById('cissLogin').value.trim();
+  const senha   = document.getElementById('cissSenha').value;
+  const empresa = parseInt(document.getElementById('cissEmpresa').value) || 1;
+
+  if (!login || !senha) { st.className='ciss-status ciss-err'; st.textContent='Preencha login e senha.'; return; }
+
+  st.className='ciss-status ciss-info'; st.textContent='⏳ Autenticando…'; btn.disabled=true;
+
+  // Tenta diferentes formatos de login que o CISS pode aceitar
+  const formatosLogin = [
+    { login,               senha,    idEmpresa: empresa },
+    { login,               password: senha, idEmpresa: empresa },
+    { usuario: login,      senha,    idEmpresa: empresa },
+    { usuario: login,      password: senha, idEmpresa: empresa },
+    { username: login,     senha,    idEmpresa: empresa },
+    { username: login,     password: senha, idEmpresa: empresa },
+    { login: login.toLowerCase(), senha, idEmpresa: empresa },
+    { usuario: login.toLowerCase(), senha, idEmpresa: empresa },
+  ];
+
+  let resp = null;
+  let loginErro = '';
+  for (const formato of formatosLogin) {
+    try {
+      resp = await cissFetch('/login', { method: 'POST', body: JSON.stringify(formato) });
+      dbgLog('LOGIN', 'Formato que funcionou', 'OK', formato, false);
+      break;
+    } catch(e) {
+      loginErro = e.message;
+      continue;
+    }
+  }
+
+  try {
+    if (!resp) throw new Error('Nenhum formato de login funcionou. Último erro: ' + loginErro);
+
+    // O token pode vir em vários campos dependendo da versão do CISS
+    cissToken = resp.tokenBearer || resp.token || resp.access_token || resp.accessToken;
+
+    if (!cissToken) {
+      // Tenta extrair de chave desconhecida
+      const keys = Object.keys(resp);
+      const tk = keys.find(k => k.toLowerCase().includes('token'));
+      if (tk) cissToken = resp[tk];
+    }
+
+    // Remove "Bearer " se já vier prefixado
+    if (cissToken && cissToken.startsWith('Bearer ')) cissToken = cissToken.slice(7);
+
+    if (!cissToken) throw new Error('Token não encontrado na resposta: ' + JSON.stringify(resp).slice(0,200));
+
+    cissConfig = {
+      url:     document.getElementById('cissUrl').value.trim(),
+      porta:   document.getElementById('cissPorta').value.trim(),
+      proxy:   document.getElementById('cissProxy').value.trim().replace(/\/$/, ''),
+      empresa,
+      login,
+      idUsuario: resp.idUsuario || resp.usuario?.idUsuario || null,
+      nomeUsuario: resp.nomeUsuario || resp.usuario?.nome || login
+    };
+
+    // Salva configuração (sem senha)
+    try { localStorage.setItem('cissConfig', JSON.stringify(cissConfig)); } catch(e){}
+
+    st.className='ciss-status ciss-ok';
+    st.textContent=`✅ Conectado como ${cissConfig.nomeUsuario}`;
+
+    fecharModalCiss();
+    document.getElementById('statusLine').textContent = `🔌 CISS conectado — ${cissConfig.nomeUsuario}`;
+    await carregarListaColetas();
+
+  } catch(e) {
+    st.className='ciss-status ciss-err';
+    if (e.message.includes('Failed to fetch')) {
+      st.textContent = '❌ Servidor não alcançado. Verifique URL e porta.';
+    } else {
+      st.textContent = '❌ ' + e.message + ' — veja o painel 🐛 Debug para detalhes.';
+    }
+    document.getElementById('debugPanel').classList.add('show');
+    cissToken = null;
+  }
+  btn.disabled = false;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COLETAS DE BALANÇO
+// ═══════════════════════════════════════════════════════════════
+async function carregarListaColetas() {
+  const lista = document.getElementById('coletaLista');
+  lista.innerHTML = '<div style="color:#2563eb;font-size:13px;padding:10px 0">⏳ Buscando coletas…</div>';
+  document.getElementById('seletorColeta').style.display = 'block';
+  document.getElementById('cissEmpresaInfo').textContent = `Empresa ${cissConfig.empresa}`;
+
+  try {
+    const emp  = cissConfig.empresa;
+    const uid  = cissConfig.idUsuario || 1;
+    // Tenta várias combinações de parâmetros
+    const tentativas = [
+      `/lista_coleta_balanco?idEmpresa=${emp}&idUsuario=${uid}`,
+      `/lista_coleta_balanco?idEmpresa=${emp}`,
+      `/lista_coleta_balanco?idEmpresa=${emp}&flagInativo=F`,
+      `/lista_coleta_balanco?idEmpresa=${emp}&status=ATIVA`,
+      `/lista_coleta_balanco`,
+      `/coleta_balanco?idEmpresa=${emp}`,
+      `/balanco?idEmpresa=${emp}`,
+    ];
+
+    let coletas = null;
+    let ultimoErro = '';
+    for (const t of tentativas) {
+      try {
+        coletas = await cissFetch(t);
+        break;
+      } catch(e) {
+        ultimoErro = e.message;
+        continue;
+      }
+    }
+
+    if (!coletas) {
+      lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">❌ Nenhum endpoint respondeu. Último erro: ${ultimoErro}<br><small>Veja os detalhes no painel 🐛 Debug</small></div>`;
+      document.getElementById('debugPanel').classList.add('show');
+      return;
+    }
+
+    // Normaliza: pode ser array direto ou { content: [...] } ou { data: [...] }
+    if (!Array.isArray(coletas)) {
+      coletas = coletas.content || coletas.data || coletas.items || coletas.lista
+             || coletas.coletas || coletas.listaColeta
+             || (typeof coletas === 'object' ? Object.values(coletas).find(v => Array.isArray(v)) : null)
+             || [];
+    }
+
+    if (!coletas.length) {
+      lista.innerHTML = `<div style="color:#f59e0b;font-size:13px;padding:10px 0">⚠️ API respondeu mas sem coletas. Crie uma coleta no CISSControl primeiro.<br><small>Veja a resposta completa no 🐛 Debug</small></div>`;
+      document.getElementById('debugPanel').classList.add('show');
+      return;
+    }
+
+    renderizarListaColetas(coletas);
+  } catch(e) {
+    lista.innerHTML = `<div style="color:#dc2626;font-size:13px;padding:10px 0">❌ Erro ao buscar coletas: ${e.message}</div>`;
+  }
+}
+
+function renderizarListaColetas(coletas) {
+  const lista = document.getElementById('coletaLista');
+  lista.innerHTML = '';
+
+  // Mostra campos disponíveis no debug para análise
+  if (coletas.length > 0) {
+    dbgLog('INFO', '/lista_coleta_balanco (campos do 1º objeto)', 'campos', Object.keys(coletas[0]), false);
+  }
+
+  coletas.forEach(c => {
+    // Tenta todos os campos possíveis para ID
+    const id = c.idListaColetaBalanco || c.idColetaBalanco || c.idColeta || c.idLista || c.id || c.idColetaDadosExterno;
+    // Tenta todos os campos possíveis para nome
+    const nome = c.nomeColeta || c.descricaoColeta || c.descricao || c.nome || c.titulo || `Coleta #${id}`;
+    // Info extra
+    const dtInicio = c.dtHrInicio || c.dataInicio || c.dtMovimento || c.dataCriacao || '';
+    const situacao = c.situacao || c.status || c.flagInativo === 'F' ? '🟢 Ativa' : '';
+    const local = c.localEstoque || c.nomeLocalEstoque || '';
+    const info = [dtInicio ? `Data: ${String(dtInicio).slice(0,16)}` : '', local, situacao].filter(Boolean).join(' · ');
+    const total = c.totalItens || c.qtdItens || c.quantidadeItens || '';
+
+    const div = document.createElement('div');
+    div.className = 'coleta-item';
+    div.dataset.id = id;
+    div.dataset.nome = nome;
+    // Guarda o objeto completo para uso posterior
+    div.dataset.raw = JSON.stringify(c);
+    div.innerHTML = `
+      <div>
+        <div class="coleta-nome">${nome}</div>
+        ${info ? `<div class="coleta-info">${info}</div>` : ''}
+      </div>
+      ${total ? `<span class="coleta-badge">${total} itens</span>` : '<span class="coleta-badge">Selecionar →</span>'}
+    `;
+    div.addEventListener('click', () => selecionarColeta(div, id, nome, c));
+    lista.appendChild(div);
+  });
+}
+
+function selecionarColeta(el, id, nome, rawObj) {
+  document.querySelectorAll('.coleta-item').forEach(i => i.classList.remove('selecionada'));
+  el.classList.add('selecionada');
+  coletaSelecionada = { id, nome, raw: rawObj };
+  document.getElementById('btnCarregarColeta').disabled = false;
+  if (rawObj) dbgLog('SELECT', `Coleta selecionada: ${nome}`, 'dados completos', rawObj, false);
+}
+
+async function recarregarColetas() {
+  if (!cissToken) { abrirModalCiss(); return; }
+  coletaSelecionada = null;
+  document.getElementById('btnCarregarColeta').disabled = true;
+  await carregarListaColetas();
+}
+
+async function carregarColetaSelecionada() {
+  if (!coletaSelecionada) return;
+  const btn = document.getElementById('btnCarregarColeta');
+  btn.disabled = true; btn.textContent = '⏳ Carregando…';
+
+  try {
+    // Tenta várias formas do endpoint de itens
+    let itensCiss = null;
+    const id = coletaSelecionada.id;
+    const empresa = cissConfig.empresa;
+
+    const tentativas = [
+      `/lista_coleta_balanco/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta_balanco/itens?idColeta=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta/itens?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta/itens?idLista=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta/itens?idColeta=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta/itens/${id}?idEmpresa=${empresa}`,
+      `/lista_coleta_balanco/${id}/itens?idEmpresa=${empresa}`,
+      `/coleta_item?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/item_coleta_balanco?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+      `/lista_coleta_usuario?idListaColetaBalanco=${id}&idEmpresa=${empresa}`,
+    ];
+
+    for (const t of tentativas) {
+      try { itensCiss = await cissFetch(t); break; } catch(e) { continue; }
+    }
+
+    if (!itensCiss) {
+      document.getElementById('debugPanel').classList.add('show');
+      throw new Error('Nenhum endpoint de itens respondeu. Verifique o painel 🐛 Debug.');
+    }
+
+    // Normaliza array
+    if (!Array.isArray(itensCiss)) {
+      itensCiss = itensCiss.content || itensCiss.data || itensCiss.items || itensCiss.lista
+               || itensCiss.itens || itensCiss.produtos
+               || (typeof itensCiss === 'object' ? Object.values(itensCiss).find(v => Array.isArray(v)) : null)
+               || [];
+    }
+
+    if (!itensCiss.length) {
+      document.getElementById('debugPanel').classList.add('show');
+      throw new Error('Coleta sem itens. Veja o 🐛 Debug para ver a resposta da API.');
+    }
+
+    // Log dos campos do primeiro item para debug
+    if (itensCiss.length > 0) dbgLog('INFO', 'Campos do item (1º)', 'campos', Object.keys(itensCiss[0]), false);
+
+    // Mapeia para o formato interno do app
+    itens = itensCiss.map(i => ({
+      codigo:       String(i.idProduto || i.codigoProduto || i.codigo || i.id || ''),
+      idSubproduto: i.idSubproduto || i.idSubProduto || 0,
+      codForn:      i.codFornecedor || i.codigoFornecedor || i.codForn || i.idFornecedor || '—',
+      referencia:   i.referencia || i.codReferencia || i.codigoReferencia || '',
+      descricao:    i.descricaoProduto || i.nomeProduto || i.descricao || i.nome || i.produto || '',
+      unidade:      i.siglaUnidade || i.unidade || i.sigla || 'UN',
+      sistema:      parseFloat(i.qtdEstoque ?? i.qtdSaldo ?? i.saldo ?? i.estoqueAtual ?? i.quantidade ?? 0),
+    }));
+
+    origemDados = 'ciss';
+    dadosConferencia = {};
+
+    document.getElementById('statusLine').textContent =
+      `✅ ${itens.length} itens carregados — ${coletaSelecionada.nome}`;
+    document.getElementById('buscaCard').style.display  = 'block';
+    document.getElementById('tabelaWrap').style.display = 'block';
+    document.getElementById('btnEnviarCard').style.display = 'block';
+    renderizarItens();
+
+  } catch(e) {
+    alert('Erro ao carregar itens: ' + e.message);
+  }
+
+  btn.disabled = false; btn.textContent = 'Carregar itens →';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ENVIAR AO CISS
+// ═══════════════════════════════════════════════════════════════
+async function enviarAoCiss() {
+  if (!cissToken || !coletaSelecionada) return;
+
+  const contados = itens.filter(i => dadosConferencia[i.codigo] !== undefined);
+  if (!contados.length) { alert('Preencha pelo menos uma quantidade antes de enviar.'); return; }
+
+  const st = document.getElementById('envioStatus');
+  st.className = 'ciss-status ciss-info';
+  st.textContent = `⏳ Enviando ${contados.length} item(ns) ao CISS…`;
+
+  const payload = {
+    idListaColetaBalanco: coletaSelecionada.id,
+    idEmpresa:            cissConfig.empresa,
+    idUsuario:            cissConfig.idUsuario || 1,
+    itens: contados.map(item => ({
+      idProduto:    parseInt(item.codigo),
+      idSubproduto: item.idSubproduto || 0,
+      qtdContada:   dadosConferencia[item.codigo].contado,
+      qtdProduto:   dadosConferencia[item.codigo].contado,
+    }))
+  };
+
+  const tentativas = [
+    ['/lista_coleta_usuario/finalizar', 'POST'],
+    ['/lista_coleta_balanco/finalizar', 'POST'],
+    ['/lista_coleta_usuario',           'PUT'],
+  ];
+
+  let enviado = false;
+  for (const [path, method] of tentativas) {
+    try {
+      await cissFetch(path, { method, body: JSON.stringify(payload) });
+      enviado = true; break;
+    } catch(e) { continue; }
+  }
+
+  if (enviado) {
+    st.className = 'ciss-status ciss-ok';
+    st.textContent = `✅ Conferência enviada com sucesso para a coleta "${coletaSelecionada.nome}"!`;
+  } else {
+    st.className = 'ciss-status ciss-err';
+    st.textContent = '❌ Não foi possível enviar. Tente "Salvar JSON" e importe manualmente no CISS.';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDERIZAR TABELA
+// ═══════════════════════════════════════════════════════════════
 function renderizarItens(lista) {
   if (lista === undefined) lista = itens;
   const tbody = document.getElementById('listaItens');
@@ -257,9 +764,8 @@ function renderizarItens(lista) {
     const conf      = dadosConferencia[item.codigo];
     const contado   = conf !== undefined ? conf.contado : '';
     const diferenca = contado !== '' ? (Number(contado) - item.sistema) : null;
-
-    let trClasse = '';
-    if (contado !== '') trClasse = diferenca === 0 ? 'ok' : 'erro';
+    let trCls = '';
+    if (contado !== '') trCls = diferenca === 0 ? 'ok' : 'erro';
 
     let difCell = '<span style="color:#bbb">—</span>';
     if (diferenca !== null) {
@@ -270,161 +776,136 @@ function renderizarItens(lista) {
     }
 
     const sistFmt = item.sistema.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    const descExtra = item.referencia ? `<div style="font-size:11px;color:#888">${item.referencia}</div>` : '';
 
     tbody.innerHTML += `
-      <tr class="${trClasse}">
+      <tr class="${trCls}">
         <td class="cod-cell">${item.codigo}</td>
         <td class="cod-cell">${item.codForn || '—'}</td>
-        <td class="col-desc">${item.descricao}</td>
+        <td class="col-desc">${item.descricao}${descExtra}</td>
         <td>${item.unidade}</td>
-        <td class="num-sist">${sistFmt}</td>
+        <td style="color:#374151">${sistFmt}</td>
         <td class="col-qtd">
           <input class="qtd-input" type="number" inputmode="numeric"
             min="0" step="1" value="${contado}" placeholder="0"
-            onchange="atualizarQuantidade('${item.codigo}', this.value, ${item.sistema})">
+            onchange="atualizarQtd('${item.codigo}',this.value,${item.sistema})">
         </td>
         <td>${difCell}</td>
-      </tr>
-    `;
+      </tr>`;
   });
-
   atualizarProgresso();
 }
 
-// ─── Atualizar quantidade ─────────────────────────────────────────────────────
-function atualizarQuantidade(codigo, valor, sistema) {
-  dadosConferencia[codigo] = {
-    contado:   Number(valor),
-    diferenca: Number(valor) - sistema
-  };
+function atualizarQtd(codigo, valor, sistema) {
+  dadosConferencia[codigo] = { contado: Number(valor), diferenca: Number(valor) - sistema };
   try { localStorage.setItem('conferenciaDados', JSON.stringify(dadosConferencia)); } catch(e){}
   renderizarItens();
 }
 
-// ─── Progresso ────────────────────────────────────────────────────────────────
 function atualizarProgresso() {
   if (!itens.length) return;
   const n   = itens.filter(i => dadosConferencia[i.codigo] !== undefined).length;
   const pct = Math.round((n / itens.length) * 100);
-  document.getElementById('progressoFill').style.width = pct + '%';
-  document.getElementById('progressoTxt').textContent  =
-    `${n} de ${itens.length} itens conferidos (${pct}%)`;
-  document.getElementById('progressoWrap').style.display = 'block';
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progTxt').textContent  = `${n} de ${itens.length} itens conferidos (${pct}%)`;
+  document.getElementById('progWrap').style.display = 'block';
 }
 
-// ─── Busca ────────────────────────────────────────────────────────────────────
 function filtrarItens() {
   const q = document.getElementById('busca').value.toLowerCase().trim();
   const lista = q
-    ? itens.filter(i => i.descricao.toLowerCase().includes(q) || i.codigo.includes(q))
+    ? itens.filter(i =>
+        i.descricao.toLowerCase().includes(q) ||
+        i.codigo.includes(q) ||
+        (i.referencia && i.referencia.toLowerCase().includes(q)) ||
+        (i.codForn && String(i.codForn).includes(q)))
     : itens;
   renderizarItens(lista);
 }
 
-// ─── Leitura do PDF — agrupa por coordenada Y ─────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// PDF IMPORT (fallback)
+// ═══════════════════════════════════════════════════════════════
 async function lerPDF(file) {
-  document.getElementById('statusImport').textContent = '⏳ Lendo PDF…';
-
+  document.getElementById('statusLine').textContent = '⏳ Lendo PDF…';
   const reader = new FileReader();
-  reader.onload = async function () {
+  reader.onload = async function() {
     const typedArray = new Uint8Array(this.result);
     const pdf = await pdfjsLib.getDocument(typedArray).promise;
-
     const todasLinhas = [];
-
     for (let p = 1; p <= pdf.numPages; p++) {
       const page    = await pdf.getPage(p);
       const content = await page.getTextContent();
-
-      // Agrupa itens pela coordenada Y arredondada
-      const grupos = {};
+      const grupos  = {};
       content.items.forEach(item => {
         const y = Math.round(item.transform[5]);
         if (!grupos[y]) grupos[y] = [];
         grupos[y].push({ x: item.transform[4], str: item.str });
       });
-
-      // Ordena Y de maior → menor (topo → rodapé)
-      const ys = Object.keys(grupos).map(Number).sort((a, b) => b - a);
-
-      ys.forEach(y => {
-        const linha = grupos[y]
-          .sort((a, b) => a.x - b.x)
-          .map(i => i.str)
-          .join(' ')
-          .trim();
+      Object.keys(grupos).map(Number).sort((a,b) => b-a).forEach(y => {
+        const linha = grupos[y].sort((a,b)=>a.x-b.x).map(i=>i.str).join(' ').trim();
         if (linha) todasLinhas.push(linha);
       });
     }
-
-    console.log('=== LINHAS RECONSTRUÍDAS ===');
-    todasLinhas.forEach((l, i) => console.log(`[${i}] ${l}`));
-
-    processarLinhas(todasLinhas);
+    processarLinhasPDF(todasLinhas);
   };
   reader.readAsArrayBuffer(file);
 }
 
-// ─── Parser linha a linha ─────────────────────────────────────────────────────
-function processarLinhas(linhas) {
+function processarLinhasPDF(linhas) {
   itens = [];
-
-  const ignorarRe = new RegExp(
-    'FICHA DE CONFER|Empresa:|Gerado em|Total de itens|' +
-    'Cód\\. Forn\\.|Qtd\\. Contada|Diferença|' +
-    'Galpão do Aço|Página \\d|Conferido por|Data da confer|Responsável|' +
-    'JOCEC.*MATRIZ|MATRIZ.*JOCEC',
-    'i'
-  );
-
-  // Formato: CÓDIGO  CÓD.FORN  DESCRIÇÃO  UN|PE  QUANTIDADE
-  const linhaRe = /^(\d+)\s+([—–]|[A-Z0-9]+)\s+(.+?)\s+(UN|PE)\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/;
+  const ignorar = new RegExp('FICHA DE CONFER|Empresa:|Gerado em|Total de itens|Cód\\. Forn\\.|Qtd\\. Contada|Diferença|Galpão do Aço|Página \\d|Conferido por|Data da confer|Responsável|JOCEC.*MATRIZ|MATRIZ.*JOCEC','i');
+  const re = /^(\d+)\s+([—–]|[A-Z0-9]+)\s+(.+?)\s+(UN|PE)\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/;
 
   linhas.forEach(linha => {
-    if (ignorarRe.test(linha)) return;
-    const m = linhaRe.exec(linha);
+    if (ignorar.test(linha)) return;
+    const m = re.exec(linha);
     if (!m) return;
-
-    const codigo    = m[1].trim();
-    const codForn   = m[2].trim();
-    const descricao = m[3].replace(/\s+/g, ' ').trim();
-    const unidade   = m[4].trim();
-    const sistema   = parseFloat(m[5].replace(/\./g, '').replace(',', '.'));
-
+    const descricao = m[3].replace(/\s+/g,' ').trim();
     if (descricao.length < 2) return;
-
-    itens.push({ codigo, codForn, descricao, unidade, sistema });
+    itens.push({
+      codigo:      m[1].trim(),
+      idSubproduto: 0,
+      codForn:     m[2].trim(),
+      referencia:  '',
+      descricao,
+      unidade:     m[4].trim(),
+      sistema:     parseFloat(m[5].replace(/\./g,'').replace(',','.')),
+    });
   });
 
-  // Remove duplicatas
-  itens = itens.filter((item, idx, self) =>
-    idx === self.findIndex(i => i.codigo === item.codigo)
-  );
+  itens = itens.filter((item,idx,self) => idx === self.findIndex(i => i.codigo === item.codigo));
 
-  console.log('=== ITENS ===', itens);
-
-  if (itens.length === 0) {
-    document.getElementById('statusImport').textContent = '❌ Nenhum item encontrado';
+  if (!itens.length) {
+    document.getElementById('statusLine').textContent = '❌ Nenhum item encontrado no PDF';
     alert('Nenhum produto encontrado.\nAbra o console (F12) para diagnóstico.');
     return;
   }
 
-  document.getElementById('statusImport').textContent = `✅ ${itens.length} itens importados`;
-  document.getElementById('buscaCard').style.display  = 'block';
-  document.getElementById('tabelaWrap').style.display = 'block';
+  origemDados = 'pdf';
+  dadosConferencia = {};
+  document.getElementById('statusLine').textContent = `✅ ${itens.length} itens importados via PDF`;
+  document.getElementById('buscaCard').style.display   = 'block';
+  document.getElementById('tabelaWrap').style.display  = 'block';
+  document.getElementById('btnEnviarCard').style.display = 'none';
   renderizarItens();
 }
 
-// ─── Salvar JSON ──────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// SALVAR PDF / JSON
+// ═══════════════════════════════════════════════════════════════
 function salvarJSON() {
-  if (!itens.length) { alert('Importe um PDF primeiro.'); return; }
+  if (!itens.length) { alert('Nenhum dado para salvar.'); return; }
   const saida = {
     conferente:  document.getElementById('conferente').value,
     data:        document.getElementById('data').value,
     observacoes: document.getElementById('observacoes').value,
+    origem:      origemDados,
+    coleta:      coletaSelecionada?.nome || null,
     itens: itens.map(item => ({
       codigo:            item.codigo,
       codForn:           item.codForn,
+      referencia:        item.referencia,
       descricao:         item.descricao,
       unidade:           item.unidade,
       estoqueSistema:    item.sistema,
@@ -432,86 +913,75 @@ function salvarJSON() {
       diferenca:         dadosConferencia[item.codigo]?.diferenca ?? ''
     }))
   };
-  const blob = new Blob([JSON.stringify(saida, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(saida,null,2)],{type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'conferencia.json';
   a.click();
 }
 
-// ─── Salvar PDF ───────────────────────────────────────────────────────────────
 function salvarPDF() {
-  if (!itens.length) { alert('Importe um PDF primeiro.'); return; }
-
-  const conferente  = document.getElementById('conferente').value  || '—';
-  const data        = document.getElementById('data').value        || '—';
+  if (!itens.length) { alert('Nenhum dado para salvar.'); return; }
+  const conferente  = document.getElementById('conferente').value || '—';
+  const data        = document.getElementById('data').value       || '—';
   const observacoes = document.getElementById('observacoes').value || '—';
 
   let linhas = '';
   itens.forEach(item => {
-    const c      = dadosConferencia[item.codigo];
-    const qtd    = c !== undefined ? c.contado   : '';
-    const dif    = c !== undefined ? c.diferenca : '';
+    const c   = dadosConferencia[item.codigo];
+    const qtd = c !== undefined ? c.contado   : '';
+    const dif = c !== undefined ? c.diferenca : '';
     const difStr = typeof dif === 'number' ? (dif > 0 ? '+'+dif : String(dif)) : '';
-    const cor    = c === undefined ? 'white' : dif === 0 ? '#dcfce7' : '#fee2e2';
-    linhas += `
-      <tr style="background:${cor}">
-        <td>${item.codigo}</td>
-        <td>${item.codForn || '—'}</td>
-        <td>${item.descricao}</td>
-        <td>${item.unidade}</td>
-        <td style="text-align:right">${item.sistema.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
-        <td style="text-align:right;font-weight:bold">${qtd !== '' ? qtd : '—'}</td>
-        <td style="text-align:right">${difStr || '—'}</td>
-      </tr>`;
+    const cor = c === undefined ? 'white' : dif === 0 ? '#dcfce7' : '#fee2e2';
+    linhas += `<tr style="background:${cor}">
+      <td>${item.codigo}</td><td>${item.codForn||'—'}</td>
+      <td>${item.referencia||''}</td><td>${item.descricao}</td><td>${item.unidade}</td>
+      <td style="text-align:right">${item.sistema.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+      <td style="text-align:right;font-weight:bold">${qtd!==''?qtd:'—'}</td>
+      <td style="text-align:right">${difStr||'—'}</td>
+    </tr>`;
   });
 
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<title>Conferência Finalizada</title>
-<style>
-  body{font-family:Arial;padding:28px;font-size:12px}
-  h2{margin-bottom:6px}
-  .meta{color:#555;margin-bottom:18px;font-size:12px}
-  table{width:100%;border-collapse:collapse}
-  th,td{border:1px solid #ccc;padding:6px 9px}
-  th{background:#1e3a5f;color:white;text-align:left}
-  @media print{.nprint{display:none}}
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Conferência</title><style>
+body{font-family:Arial;padding:28px;font-size:12px}h2{margin-bottom:6px}
+.meta{color:#555;margin-bottom:18px;font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 9px}
+th{background:#1e3a5f;color:white;text-align:left}
+@media print{.nprint{display:none}}
 </style></head><body>
 <h2>Conferência de Estoque — Relatório Final</h2>
-<div class="meta">
-  <b>Conferido por:</b> ${conferente} &nbsp;|&nbsp; <b>Data:</b> ${data}<br>
-  <b>Observações:</b> ${observacoes}
-</div>
-<table>
-  <thead><tr>
-    <th>Cód.</th><th>Cód. Forn.</th><th>Descrição</th>
-    <th>Un.</th><th>Est. Sist.</th><th>Qtd. Contada</th><th>Diferença</th>
-  </tr></thead>
-  <tbody>${linhas}</tbody>
-</table><br>
+<div class="meta"><b>Conferido por:</b> ${conferente} &nbsp;|&nbsp; <b>Data:</b> ${data}<br>
+<b>Coleta:</b> ${coletaSelecionada?.nome||origemDados||'—'} &nbsp;|&nbsp; <b>Observações:</b> ${observacoes}</div>
+<table><thead><tr>
+  <th>Cód.</th><th>Cód. Forn.</th><th>Referência</th><th>Descrição</th><th>Un.</th>
+  <th>Est. Sist.</th><th>Qtd. Contada</th><th>Diferença</th>
+</tr></thead><tbody>${linhas}</tbody></table><br>
 <button class="nprint" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
 </body></html>`;
 
-  const w = window.open('', '_blank');
-  w.document.write(html);
-  w.document.close();
+  const w = window.open('','_blank');
+  w.document.write(html); w.document.close();
 }
 
-// ─── Init ─────────────────────────────────────────────────────────────────────
-try { dadosConferencia = JSON.parse(localStorage.getItem('conferenciaDados') || '{}'); } catch(e){}
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+try { dadosConferencia = JSON.parse(localStorage.getItem('conferenciaDados')||'{}'); } catch(e){}
+try {
+  const cfg = JSON.parse(localStorage.getItem('cissConfig')||'{}');
+  if (cfg.url) cissConfig = cfg;
+} catch(e){}
+
 document.getElementById('data').valueAsDate = new Date();
 
 document.getElementById('pdfInput').addEventListener('change', function(e) {
   if (e.target.files[0]) lerPDF(e.target.files[0]);
 });
 
-// Registra Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .then(reg => console.log('[PWA] Service Worker registrado:', reg.scope))
-      .catch(err => console.warn('[PWA] SW falhou:', err));
+    navigator.serviceWorker.register('./sw.js').catch(e => console.warn('[SW]', e));
   });
 }
 </script>
